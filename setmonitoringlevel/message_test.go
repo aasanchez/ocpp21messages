@@ -16,6 +16,10 @@ const (
 	// severityBelowRange is a value of severity below range (integer, 0 <=
 	// val).
 	severityBelowRange = -1
+	// severityLowest is the lowest severity level, the top of the range.
+	severityLowest = 9
+	// severityAboveRange is a value of severity above the range 0-9.
+	severityAboveRange = 10
 )
 
 // requestAllFields returns RequestFields with every field set: optional fields
@@ -103,6 +107,14 @@ func TestNewRequest_Errors(t *testing.T) {
 			name: "severity below range",
 			edit: func(fields *setmonitoringlevel.RequestFields) {
 				fields.Severity = testutil.Integer(severityBelowRange)
+			},
+			field: "severity",
+			want:  types.ErrInvalidValue,
+		},
+		{
+			name: "severity above range",
+			edit: func(fields *setmonitoringlevel.RequestFields) {
+				fields.Severity = testutil.Integer(severityAboveRange)
 			},
 			field: "severity",
 			want:  types.ErrInvalidValue,
@@ -254,4 +266,15 @@ func TestNewResponse_Errors(t *testing.T) {
 			)
 		})
 	}
+}
+
+func TestNewRequest_LowestSeverity(t *testing.T) {
+	t.Parallel()
+
+	fields := requestAllFields()
+	fields.Severity = testutil.Integer(severityLowest)
+
+	message, err := setmonitoringlevel.NewRequest(fields)
+	testutil.RequireNoError(t, err)
+	testutil.RequireEqual(t, "Severity", message.Severity(), fields.Severity)
 }
