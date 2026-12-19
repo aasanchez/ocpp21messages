@@ -25,3 +25,11 @@ section and links the pull request.
   1.83): one package each, with `NewRequest` and `NewResponse`, and the
   rules of their fields
   ([#3](https://github.com/aasanchez/ocpp21messages/pull/3)).
+- Messages ClearVariableMonitoring, CustomerInformation, GetBaseReport,
+  GetLog, GetMonitoringReport, GetReport, GetVariables,
+  LogStatusNotification, NotifyCustomerInformation, NotifyEvent,
+  NotifyMonitoringReport, NotifyReport, Reset, SetMonitoringBase,
+  SetMonitoringLevel, SetNetworkProfile, SetVariableMonitoring and
+  SetVariables (Part 2, Messages): the provisioning, device model,
+  monitoring, log and customer information messages
+  ([#4](https://github.com/aasanchez/ocpp21messages/pull/4)).

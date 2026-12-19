@@ -12,8 +12,8 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 8 of the 91 messages are
-> done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
+> **Status:** In development, with no release yet. 26 of the 91 messages
+> are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
 > request that adds each group and its status.
 
 ## Overview
@@ -152,15 +152,15 @@ message.
 | ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display | Planned |
 | ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging | Planned |
 | ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost | Planned |
-| ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning | Planned |
+| ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning | Done |
 | ClosePeriodicEventStream | 1.17 | `closeperiodiceventstream` | DER, battery swap and streams | Planned |
 | CostUpdated | 1.18 | `costupdated` | Tariff and cost | Planned |
-| CustomerInformation | 1.19 | `customerinformation` | Provisioning | Planned |
+| CustomerInformation | 1.19 | `customerinformation` | Provisioning | Done |
 | DataTransfer | 1.20 | `datatransfer` | Core | Done |
 | DeleteCertificate | 1.21 | `deletecertificate` | Security | Planned |
 | FirmwareStatusNotification | 1.22 | `firmwarestatusnotification` | Firmware and display | Planned |
 | Get15118EVCertificate | 1.23 | `get15118evcertificate` | Security | Planned |
-| GetBaseReport | 1.24 | `getbasereport` | Provisioning | Planned |
+| GetBaseReport | 1.24 | `getbasereport` | Provisioning | Done |
 | GetCertificateChainStatus | 1.25 | `getcertificatechainstatus` | Security | Planned |
 | GetCertificateStatus | 1.26 | `getcertificatestatus` | Security | Planned |
 | GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging | Planned |
@@ -169,30 +169,30 @@ message.
 | GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display | Planned |
 | GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security | Planned |
 | GetLocalListVersion | 1.32 | `getlocallistversion` | Core | Done |
-| GetLog | 1.33 | `getlog` | Provisioning | Planned |
-| GetMonitoringReport | 1.34 | `getmonitoringreport` | Provisioning | Planned |
+| GetLog | 1.33 | `getlog` | Provisioning | Done |
+| GetMonitoringReport | 1.34 | `getmonitoringreport` | Provisioning | Done |
 | GetPeriodicEventStream | 1.35 | `getperiodiceventstream` | DER, battery swap and streams | Planned |
-| GetReport | 1.36 | `getreport` | Provisioning | Planned |
+| GetReport | 1.36 | `getreport` | Provisioning | Done |
 | GetTariffs | 1.37 | `gettariffs` | Tariff and cost | Planned |
 | GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions | Planned |
-| GetVariables | 1.39 | `getvariables` | Provisioning | Planned |
+| GetVariables | 1.39 | `getvariables` | Provisioning | Done |
 | Heartbeat | 1.40 | `heartbeat` | Core | Done |
 | InstallCertificate | 1.41 | `installcertificate` | Security | Planned |
-| LogStatusNotification | 1.42 | `logstatusnotification` | Provisioning | Planned |
+| LogStatusNotification | 1.42 | `logstatusnotification` | Provisioning | Done |
 | MeterValues | 1.43 | `metervalues` | Transactions | Planned |
 | NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging | Planned |
 | NotifyChargingLimit | 1.45 | `notifycharginglimit` | Smart charging | Planned |
-| NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning | Planned |
+| NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning | Done |
 | NotifyDERAlarm | 1.47 | `notifyderalarm` | DER, battery swap and streams | Planned |
 | NotifyDERStartStop | 1.48 | `notifyderstartstop` | DER, battery swap and streams | Planned |
 | NotifyDisplayMessages | 1.49 | `notifydisplaymessages` | Firmware and display | Planned |
 | NotifyEVChargingNeeds | 1.50 | `notifyevchargingneeds` | Smart charging | Planned |
 | NotifyEVChargingSchedule | 1.51 | `notifyevchargingschedule` | Smart charging | Planned |
-| NotifyEvent | 1.52 | `notifyevent` | Provisioning | Planned |
-| NotifyMonitoringReport | 1.53 | `notifymonitoringreport` | Provisioning | Planned |
+| NotifyEvent | 1.52 | `notifyevent` | Provisioning | Done |
+| NotifyMonitoringReport | 1.53 | `notifymonitoringreport` | Provisioning | Done |
 | NotifyPeriodicEventStream | 1.54 | `notifyperiodiceventstream` | DER, battery swap and streams | Planned |
 | NotifyPriorityCharging | 1.55 | `notifyprioritycharging` | Smart charging | Planned |
-| NotifyReport | 1.56 | `notifyreport` | Provisioning | Planned |
+| NotifyReport | 1.56 | `notifyreport` | Provisioning | Done |
 | NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost | Planned |
 | NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost | Planned |
 | OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams | Planned |
@@ -206,18 +206,18 @@ message.
 | RequestStopTransaction | 1.67 | `requeststoptransaction` | Transactions | Planned |
 | ReservationStatusUpdate | 1.68 | `reservationstatusupdate` | Transactions | Planned |
 | ReserveNow | 1.69 | `reservenow` | Transactions | Planned |
-| Reset | 1.70 | `reset` | Provisioning | Planned |
+| Reset | 1.70 | `reset` | Provisioning | Done |
 | SecurityEventNotification | 1.71 | `securityeventnotification` | Security | Planned |
 | SendLocalList | 1.72 | `sendlocallist` | Core | Done |
 | SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Planned |
 | SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Planned |
 | SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams | Planned |
 | SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display | Planned |
-| SetMonitoringBase | 1.77 | `setmonitoringbase` | Provisioning | Planned |
-| SetMonitoringLevel | 1.78 | `setmonitoringlevel` | Provisioning | Planned |
-| SetNetworkProfile | 1.79 | `setnetworkprofile` | Provisioning | Planned |
-| SetVariableMonitoring | 1.80 | `setvariablemonitoring` | Provisioning | Planned |
-| SetVariables | 1.81 | `setvariables` | Provisioning | Planned |
+| SetMonitoringBase | 1.77 | `setmonitoringbase` | Provisioning | Done |
+| SetMonitoringLevel | 1.78 | `setmonitoringlevel` | Provisioning | Done |
+| SetNetworkProfile | 1.79 | `setnetworkprofile` | Provisioning | Done |
+| SetVariableMonitoring | 1.80 | `setvariablemonitoring` | Provisioning | Done |
+| SetVariables | 1.81 | `setvariables` | Provisioning | Done |
 | SignCertificate | 1.82 | `signcertificate` | Security | Planned |
 | StatusNotification | 1.83 | `statusnotification` | Core | Done |
 | TransactionEvent | 1.84 | `transactionevent` | Transactions | Planned |
