@@ -12,9 +12,9 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development. No message is implemented yet, and there is
-> no release. [Spec Coverage](#spec-coverage) lists the 91 messages and the
-> pull request that adds each group.
+> **Status:** In development, with no release yet. 8 of the 91 messages are
+> done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
+> request that adds each group and its status.
 
 ## Overview
 
@@ -70,7 +70,7 @@ a `RequestFields` struct, and its Response with `NewResponse` and a
 does not have the field. Read each field with its accessor, named as in the
 spec.
 
-This is the planned API of AuthorizeRequest (section 1.3):
+For example, AuthorizeRequest (section 1.3.1):
 
 ```go
 import (
@@ -135,99 +135,99 @@ The 91 messages of Part 2, section 1. NotifyPeriodicEventStream is a SEND
 message: it has no Response. The group names the pull request that adds the
 message.
 
-| Message | Section | Package | Group |
-|---|---|---|---|
-| AdjustPeriodicEventStream | 1.1 | `adjustperiodiceventstream` | DER, battery swap and streams |
-| AFRRSignal | 1.2 | `afrrsignal` | DER, battery swap and streams |
-| Authorize | 1.3 | `authorize` | Core |
-| BatterySwap | 1.4 | `batteryswap` | DER, battery swap and streams |
-| BootNotification | 1.5 | `bootnotification` | Core |
-| CancelReservation | 1.6 | `cancelreservation` | Transactions |
-| CertificateSigned | 1.7 | `certificatesigned` | Security |
-| ChangeAvailability | 1.8 | `changeavailability` | Transactions |
-| ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost |
-| ClearCache | 1.10 | `clearcache` | Core |
-| ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging |
-| ClearDERControl | 1.12 | `cleardercontrol` | DER, battery swap and streams |
-| ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display |
-| ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging |
-| ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost |
-| ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning |
-| ClosePeriodicEventStream | 1.17 | `closeperiodiceventstream` | DER, battery swap and streams |
-| CostUpdated | 1.18 | `costupdated` | Tariff and cost |
-| CustomerInformation | 1.19 | `customerinformation` | Provisioning |
-| DataTransfer | 1.20 | `datatransfer` | Core |
-| DeleteCertificate | 1.21 | `deletecertificate` | Security |
-| FirmwareStatusNotification | 1.22 | `firmwarestatusnotification` | Firmware and display |
-| Get15118EVCertificate | 1.23 | `get15118evcertificate` | Security |
-| GetBaseReport | 1.24 | `getbasereport` | Provisioning |
-| GetCertificateChainStatus | 1.25 | `getcertificatechainstatus` | Security |
-| GetCertificateStatus | 1.26 | `getcertificatestatus` | Security |
-| GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging |
-| GetCompositeSchedule | 1.28 | `getcompositeschedule` | Smart charging |
-| GetDERControl | 1.29 | `getdercontrol` | DER, battery swap and streams |
-| GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display |
-| GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security |
-| GetLocalListVersion | 1.32 | `getlocallistversion` | Core |
-| GetLog | 1.33 | `getlog` | Provisioning |
-| GetMonitoringReport | 1.34 | `getmonitoringreport` | Provisioning |
-| GetPeriodicEventStream | 1.35 | `getperiodiceventstream` | DER, battery swap and streams |
-| GetReport | 1.36 | `getreport` | Provisioning |
-| GetTariffs | 1.37 | `gettariffs` | Tariff and cost |
-| GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions |
-| GetVariables | 1.39 | `getvariables` | Provisioning |
-| Heartbeat | 1.40 | `heartbeat` | Core |
-| InstallCertificate | 1.41 | `installcertificate` | Security |
-| LogStatusNotification | 1.42 | `logstatusnotification` | Provisioning |
-| MeterValues | 1.43 | `metervalues` | Transactions |
-| NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging |
-| NotifyChargingLimit | 1.45 | `notifycharginglimit` | Smart charging |
-| NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning |
-| NotifyDERAlarm | 1.47 | `notifyderalarm` | DER, battery swap and streams |
-| NotifyDERStartStop | 1.48 | `notifyderstartstop` | DER, battery swap and streams |
-| NotifyDisplayMessages | 1.49 | `notifydisplaymessages` | Firmware and display |
-| NotifyEVChargingNeeds | 1.50 | `notifyevchargingneeds` | Smart charging |
-| NotifyEVChargingSchedule | 1.51 | `notifyevchargingschedule` | Smart charging |
-| NotifyEvent | 1.52 | `notifyevent` | Provisioning |
-| NotifyMonitoringReport | 1.53 | `notifymonitoringreport` | Provisioning |
-| NotifyPeriodicEventStream | 1.54 | `notifyperiodiceventstream` | DER, battery swap and streams |
-| NotifyPriorityCharging | 1.55 | `notifyprioritycharging` | Smart charging |
-| NotifyReport | 1.56 | `notifyreport` | Provisioning |
-| NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost |
-| NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost |
-| OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams |
-| PublishFirmware | 1.60 | `publishfirmware` | Firmware and display |
-| PublishFirmwareStatusNotification | 1.61 | `publishfirmwarestatusnotification` | Firmware and display |
-| PullDynamicScheduleUpdate | 1.62 | `pulldynamicscheduleupdate` | Smart charging |
-| ReportChargingProfiles | 1.63 | `reportchargingprofiles` | Smart charging |
-| ReportDERControl | 1.64 | `reportdercontrol` | DER, battery swap and streams |
-| RequestBatterySwap | 1.65 | `requestbatteryswap` | DER, battery swap and streams |
-| RequestStartTransaction | 1.66 | `requeststarttransaction` | Transactions |
-| RequestStopTransaction | 1.67 | `requeststoptransaction` | Transactions |
-| ReservationStatusUpdate | 1.68 | `reservationstatusupdate` | Transactions |
-| ReserveNow | 1.69 | `reservenow` | Transactions |
-| Reset | 1.70 | `reset` | Provisioning |
-| SecurityEventNotification | 1.71 | `securityeventnotification` | Security |
-| SendLocalList | 1.72 | `sendlocallist` | Core |
-| SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging |
-| SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost |
-| SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams |
-| SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display |
-| SetMonitoringBase | 1.77 | `setmonitoringbase` | Provisioning |
-| SetMonitoringLevel | 1.78 | `setmonitoringlevel` | Provisioning |
-| SetNetworkProfile | 1.79 | `setnetworkprofile` | Provisioning |
-| SetVariableMonitoring | 1.80 | `setvariablemonitoring` | Provisioning |
-| SetVariables | 1.81 | `setvariables` | Provisioning |
-| SignCertificate | 1.82 | `signcertificate` | Security |
-| StatusNotification | 1.83 | `statusnotification` | Core |
-| TransactionEvent | 1.84 | `transactionevent` | Transactions |
-| TriggerMessage | 1.85 | `triggermessage` | Transactions |
-| UnlockConnector | 1.86 | `unlockconnector` | Transactions |
-| UnpublishFirmware | 1.87 | `unpublishfirmware` | Firmware and display |
-| UpdateDynamicSchedule | 1.88 | `updatedynamicschedule` | Smart charging |
-| UpdateFirmware | 1.89 | `updatefirmware` | Firmware and display |
-| UsePriorityCharging | 1.90 | `useprioritycharging` | Smart charging |
-| VatNumberValidation | 1.91 | `vatnumbervalidation` | Tariff and cost |
+| Message | Section | Package | Group | Status |
+|---|---|---|---|---|
+| AdjustPeriodicEventStream | 1.1 | `adjustperiodiceventstream` | DER, battery swap and streams | Planned |
+| AFRRSignal | 1.2 | `afrrsignal` | DER, battery swap and streams | Planned |
+| Authorize | 1.3 | `authorize` | Core | Done |
+| BatterySwap | 1.4 | `batteryswap` | DER, battery swap and streams | Planned |
+| BootNotification | 1.5 | `bootnotification` | Core | Done |
+| CancelReservation | 1.6 | `cancelreservation` | Transactions | Planned |
+| CertificateSigned | 1.7 | `certificatesigned` | Security | Planned |
+| ChangeAvailability | 1.8 | `changeavailability` | Transactions | Planned |
+| ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost | Planned |
+| ClearCache | 1.10 | `clearcache` | Core | Done |
+| ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging | Planned |
+| ClearDERControl | 1.12 | `cleardercontrol` | DER, battery swap and streams | Planned |
+| ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display | Planned |
+| ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging | Planned |
+| ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost | Planned |
+| ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning | Planned |
+| ClosePeriodicEventStream | 1.17 | `closeperiodiceventstream` | DER, battery swap and streams | Planned |
+| CostUpdated | 1.18 | `costupdated` | Tariff and cost | Planned |
+| CustomerInformation | 1.19 | `customerinformation` | Provisioning | Planned |
+| DataTransfer | 1.20 | `datatransfer` | Core | Done |
+| DeleteCertificate | 1.21 | `deletecertificate` | Security | Planned |
+| FirmwareStatusNotification | 1.22 | `firmwarestatusnotification` | Firmware and display | Planned |
+| Get15118EVCertificate | 1.23 | `get15118evcertificate` | Security | Planned |
+| GetBaseReport | 1.24 | `getbasereport` | Provisioning | Planned |
+| GetCertificateChainStatus | 1.25 | `getcertificatechainstatus` | Security | Planned |
+| GetCertificateStatus | 1.26 | `getcertificatestatus` | Security | Planned |
+| GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging | Planned |
+| GetCompositeSchedule | 1.28 | `getcompositeschedule` | Smart charging | Planned |
+| GetDERControl | 1.29 | `getdercontrol` | DER, battery swap and streams | Planned |
+| GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display | Planned |
+| GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security | Planned |
+| GetLocalListVersion | 1.32 | `getlocallistversion` | Core | Done |
+| GetLog | 1.33 | `getlog` | Provisioning | Planned |
+| GetMonitoringReport | 1.34 | `getmonitoringreport` | Provisioning | Planned |
+| GetPeriodicEventStream | 1.35 | `getperiodiceventstream` | DER, battery swap and streams | Planned |
+| GetReport | 1.36 | `getreport` | Provisioning | Planned |
+| GetTariffs | 1.37 | `gettariffs` | Tariff and cost | Planned |
+| GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions | Planned |
+| GetVariables | 1.39 | `getvariables` | Provisioning | Planned |
+| Heartbeat | 1.40 | `heartbeat` | Core | Done |
+| InstallCertificate | 1.41 | `installcertificate` | Security | Planned |
+| LogStatusNotification | 1.42 | `logstatusnotification` | Provisioning | Planned |
+| MeterValues | 1.43 | `metervalues` | Transactions | Planned |
+| NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging | Planned |
+| NotifyChargingLimit | 1.45 | `notifycharginglimit` | Smart charging | Planned |
+| NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning | Planned |
+| NotifyDERAlarm | 1.47 | `notifyderalarm` | DER, battery swap and streams | Planned |
+| NotifyDERStartStop | 1.48 | `notifyderstartstop` | DER, battery swap and streams | Planned |
+| NotifyDisplayMessages | 1.49 | `notifydisplaymessages` | Firmware and display | Planned |
+| NotifyEVChargingNeeds | 1.50 | `notifyevchargingneeds` | Smart charging | Planned |
+| NotifyEVChargingSchedule | 1.51 | `notifyevchargingschedule` | Smart charging | Planned |
+| NotifyEvent | 1.52 | `notifyevent` | Provisioning | Planned |
+| NotifyMonitoringReport | 1.53 | `notifymonitoringreport` | Provisioning | Planned |
+| NotifyPeriodicEventStream | 1.54 | `notifyperiodiceventstream` | DER, battery swap and streams | Planned |
+| NotifyPriorityCharging | 1.55 | `notifyprioritycharging` | Smart charging | Planned |
+| NotifyReport | 1.56 | `notifyreport` | Provisioning | Planned |
+| NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost | Planned |
+| NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost | Planned |
+| OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams | Planned |
+| PublishFirmware | 1.60 | `publishfirmware` | Firmware and display | Planned |
+| PublishFirmwareStatusNotification | 1.61 | `publishfirmwarestatusnotification` | Firmware and display | Planned |
+| PullDynamicScheduleUpdate | 1.62 | `pulldynamicscheduleupdate` | Smart charging | Planned |
+| ReportChargingProfiles | 1.63 | `reportchargingprofiles` | Smart charging | Planned |
+| ReportDERControl | 1.64 | `reportdercontrol` | DER, battery swap and streams | Planned |
+| RequestBatterySwap | 1.65 | `requestbatteryswap` | DER, battery swap and streams | Planned |
+| RequestStartTransaction | 1.66 | `requeststarttransaction` | Transactions | Planned |
+| RequestStopTransaction | 1.67 | `requeststoptransaction` | Transactions | Planned |
+| ReservationStatusUpdate | 1.68 | `reservationstatusupdate` | Transactions | Planned |
+| ReserveNow | 1.69 | `reservenow` | Transactions | Planned |
+| Reset | 1.70 | `reset` | Provisioning | Planned |
+| SecurityEventNotification | 1.71 | `securityeventnotification` | Security | Planned |
+| SendLocalList | 1.72 | `sendlocallist` | Core | Done |
+| SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Planned |
+| SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Planned |
+| SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams | Planned |
+| SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display | Planned |
+| SetMonitoringBase | 1.77 | `setmonitoringbase` | Provisioning | Planned |
+| SetMonitoringLevel | 1.78 | `setmonitoringlevel` | Provisioning | Planned |
+| SetNetworkProfile | 1.79 | `setnetworkprofile` | Provisioning | Planned |
+| SetVariableMonitoring | 1.80 | `setvariablemonitoring` | Provisioning | Planned |
+| SetVariables | 1.81 | `setvariables` | Provisioning | Planned |
+| SignCertificate | 1.82 | `signcertificate` | Security | Planned |
+| StatusNotification | 1.83 | `statusnotification` | Core | Done |
+| TransactionEvent | 1.84 | `transactionevent` | Transactions | Planned |
+| TriggerMessage | 1.85 | `triggermessage` | Transactions | Planned |
+| UnlockConnector | 1.86 | `unlockconnector` | Transactions | Planned |
+| UnpublishFirmware | 1.87 | `unpublishfirmware` | Firmware and display | Planned |
+| UpdateDynamicSchedule | 1.88 | `updatedynamicschedule` | Smart charging | Planned |
+| UpdateFirmware | 1.89 | `updatefirmware` | Firmware and display | Planned |
+| UsePriorityCharging | 1.90 | `useprioritycharging` | Smart charging | Planned |
+| VatNumberValidation | 1.91 | `vatnumbervalidation` | Tariff and cost | Planned |
 
 ## Development
 
