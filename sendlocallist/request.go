@@ -2,6 +2,7 @@ package sendlocallist
 
 import (
 	"errors"
+	"slices"
 
 	"github.com/aasanchez/ocpp21messages/internal/check"
 	"github.com/aasanchez/ocpp21messages/internal/clone"
@@ -15,6 +16,18 @@ const (
 	// requestUpdateTypeRule is the description of updateType in section 1.72.1.
 	requestUpdateTypeRule = "Required. This contains the type of update " +
 		"(full or differential) of this request."
+	// requestUniqueRule is the rule of localAuthorizationList in section
+	// 1.72.1.
+	requestUniqueRule = "All IdTokens in the localAuthorizationList MUST " +
+		"be unique, no duplicate values are allowed."
+	// localAuthorizationListField is the spec name of
+	// localAuthorizationList.
+	localAuthorizationListField = "localAuthorizationList"
+	// idTokenPath is the path of idToken inside an item of
+	// localAuthorizationList.
+	idTokenPath = ".idToken"
+	// idTokenType is the OCPP type of idToken.
+	idTokenType = "IdTokenType"
 )
 
 // RequestFields holds the fields of a SendLocalListRequest message (section
@@ -67,6 +80,12 @@ type Request struct {
 // is the path of the field in the message. The rules:
 //   - updateType: required, and a value of [types.UpdateEnumType] (section
 //     3.107). The empty string wraps [types.ErrEmptyValue].
+//   - localAuthorizationList: "All IdTokens in the localAuthorizationList
+//     MUST be unique, no duplicate values are allowed." Two IdTokens are the
+//     same when their idToken values are equal, compared case-insensitively
+//     as identifierString requires, and their types are equal. The error is
+//     for the later item, such as "localAuthorizationList[1].idToken", and
+//     wraps [types.ErrInvalidValue].
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewRequest does not check them again.
@@ -80,6 +99,7 @@ func NewRequest(fields RequestFields) (Request, error) {
 			requestSection,
 			"Enumerations 3.107",
 		),
+		checkUnique(fields.LocalAuthorizationList),
 	)
 	if err != nil {
 		return Request{}, err
@@ -91,6 +111,41 @@ func NewRequest(fields RequestFields) (Request, error) {
 		localAuthorizationList: clone.Slice(fields.LocalAuthorizationList),
 		customData:             clone.Pointer(fields.CustomData),
 	}, nil
+}
+
+// checkUnique returns a [*types.ValidationError] for each item of list
+// whose IdToken an earlier item already has (section 1.72.1).
+func checkUnique(list []types.AuthorizationData) error {
+	var errs []error
+
+	for index, item := range list {
+		idToken := item.IdToken()
+
+		duplicate := slices.ContainsFunc(
+			list[:index],
+			func(earlier types.AuthorizationData) bool {
+				return sameIdToken(earlier.IdToken(), idToken)
+			},
+		)
+		if duplicate {
+			errs = append(errs, check.Invalid(
+				check.Index(localAuthorizationListField, index)+idTokenPath,
+				idTokenType,
+				idToken.IdToken().Value(),
+				requestUniqueRule,
+				requestSection,
+			))
+		}
+	}
+
+	return errors.Join(errs...)
+}
+
+// sameIdToken reports whether two IdTokens are the same: equal idToken
+// values, compared case-insensitively, and equal types.
+func sameIdToken(first, second types.IdTokenType) bool {
+	return first.IdToken().Equal(second.IdToken()) &&
+		first.Type().Value() == second.Type().Value()
 }
 
 // VersionNumber returns versionNumber (section 1.72.1): "In case of a full
