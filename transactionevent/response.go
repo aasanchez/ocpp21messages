@@ -22,6 +22,16 @@ const (
 	// updatedPersonalMessageExtra in section 1.84.2.
 	responseUpdatedPersonalMessageExtraRule = "Optional. (2.1) Additional " +
 		"languages besides the default language in updatedPersonalMessage."
+	// responseChargingPriorityType is the type of chargingPriority as the spec
+	// writes it.
+	responseChargingPriorityType = "integer"
+	// responseChargingPriorityRule is the range of chargingPriority in section
+	// 1.84.2.
+	responseChargingPriorityRule = "The range is from -9 to 9."
+	// responseChargingPriorityMin is the smallest value of chargingPriority.
+	responseChargingPriorityMin = -9
+	// responseChargingPriorityMax is the largest value of chargingPriority.
+	responseChargingPriorityMax = 9
 )
 
 // ResponseFields holds the fields of a TransactionEventResponse message
@@ -96,6 +106,7 @@ type Response struct {
 // fields. It returns an error that joins one [*types.ValidationError] for each
 // rule that fails (see [types.ValidationErrors]), and then the zero Response.
 // Each Field is the path of the field in the message. The rules:
+//   - chargingPriority: integer from -9 to 9: "The range is from -9 to 9."
 //   - idTokenInfo: a value built by [types.NewIdTokenInfoType], not the zero
 //     value IdTokenInfoType{}, which breaks the rules of its type.
 //   - updatedPersonalMessage: a value built by [types.NewMessageContentType],
@@ -110,6 +121,15 @@ type Response struct {
 // NewResponse does not check them again.
 func NewResponse(fields ResponseFields) (Response, error) {
 	err := errors.Join(
+		check.OptionalInteger(
+			"chargingPriority",
+			responseChargingPriorityType,
+			responseChargingPriorityRule,
+			responseSection,
+			fields.ChargingPriority,
+			responseChargingPriorityMin,
+			responseChargingPriorityMax,
+		),
 		check.OptionalClass(
 			"idTokenInfo",
 			fields.IdTokenInfo,
