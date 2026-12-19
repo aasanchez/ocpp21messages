@@ -46,3 +46,8 @@ section and links the pull request.
   1.67, 1.68, 1.69, 1.84, 1.85 and 1.86): the transaction, metering, remote
   control, availability and reservation messages
   ([#6](https://github.com/aasanchez/ocpp21messages/pull/6)).
+- Messages ChangeTransactionTariff, ClearTariffs, CostUpdated, GetTariffs,
+  NotifySettlement, NotifyWebPaymentStarted, SetDefaultTariff and
+  VatNumberValidation (Part 2, Messages, sections 1.9, 1.15, 1.18, 1.37,
+  1.57, 1.58, 1.74 and 1.91): the tariff, cost, settlement and payment
+  messages ([#7](https://github.com/aasanchez/ocpp21messages/pull/7)).
