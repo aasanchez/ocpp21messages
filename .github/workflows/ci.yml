@@ -148,7 +148,7 @@ jobs:
           # nothing. Update it on purpose.
           version: v2.15.0
           # Include the race, fuzz and bench build tags so the opt-in suites
-          # are linted too, as in the OCPP 1.6 libraries. golangci.yml enables
+          # are linted too, as in the Makefile. golangci.yml enables
           # staticcheck, so it has no job of its own.
           args: --config golangci.yml --build-tags=race,fuzz,bench --timeout=5m ./...
 
@@ -190,9 +190,8 @@ jobs:
       - name: Create reports directory
         run: mkdir -p reports
 
-      # The race, fuzz and bench build tags add ./tests_race, ./tests_fuzz
-      # and ./tests_benchmark, so every push compiles them. They run only in
-      # the Weekly workflow.
+      # The race, fuzz and bench build tags add the opt-in suites, such as
+      # ./tests_fuzz and ./tests_benchmark, so every push compiles them.
       - name: Run go vet
         run: |
           set -o pipefail
