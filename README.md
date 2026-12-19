@@ -12,7 +12,7 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 46 of the 91 messages
+> **Status:** In development, with no release yet. 54 of the 91 messages
 > are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
 > request that adds each group and its status.
 
@@ -145,16 +145,16 @@ message.
 | CancelReservation | 1.6 | `cancelreservation` | Transactions | Done |
 | CertificateSigned | 1.7 | `certificatesigned` | Security | Done |
 | ChangeAvailability | 1.8 | `changeavailability` | Transactions | Done |
-| ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost | Planned |
+| ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost | Done |
 | ClearCache | 1.10 | `clearcache` | Core | Done |
 | ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging | Planned |
 | ClearDERControl | 1.12 | `cleardercontrol` | DER, battery swap and streams | Planned |
 | ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display | Planned |
 | ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging | Planned |
-| ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost | Planned |
+| ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost | Done |
 | ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning | Done |
 | ClosePeriodicEventStream | 1.17 | `closeperiodiceventstream` | DER, battery swap and streams | Planned |
-| CostUpdated | 1.18 | `costupdated` | Tariff and cost | Planned |
+| CostUpdated | 1.18 | `costupdated` | Tariff and cost | Done |
 | CustomerInformation | 1.19 | `customerinformation` | Provisioning | Done |
 | DataTransfer | 1.20 | `datatransfer` | Core | Done |
 | DeleteCertificate | 1.21 | `deletecertificate` | Security | Done |
@@ -173,7 +173,7 @@ message.
 | GetMonitoringReport | 1.34 | `getmonitoringreport` | Provisioning | Done |
 | GetPeriodicEventStream | 1.35 | `getperiodiceventstream` | DER, battery swap and streams | Planned |
 | GetReport | 1.36 | `getreport` | Provisioning | Done |
-| GetTariffs | 1.37 | `gettariffs` | Tariff and cost | Planned |
+| GetTariffs | 1.37 | `gettariffs` | Tariff and cost | Done |
 | GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions | Done |
 | GetVariables | 1.39 | `getvariables` | Provisioning | Done |
 | Heartbeat | 1.40 | `heartbeat` | Core | Done |
@@ -193,8 +193,8 @@ message.
 | NotifyPeriodicEventStream | 1.54 | `notifyperiodiceventstream` | DER, battery swap and streams | Planned |
 | NotifyPriorityCharging | 1.55 | `notifyprioritycharging` | Smart charging | Planned |
 | NotifyReport | 1.56 | `notifyreport` | Provisioning | Done |
-| NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost | Planned |
-| NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost | Planned |
+| NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost | Done |
+| NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost | Done |
 | OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams | Planned |
 | PublishFirmware | 1.60 | `publishfirmware` | Firmware and display | Planned |
 | PublishFirmwareStatusNotification | 1.61 | `publishfirmwarestatusnotification` | Firmware and display | Planned |
@@ -210,7 +210,7 @@ message.
 | SecurityEventNotification | 1.71 | `securityeventnotification` | Security | Done |
 | SendLocalList | 1.72 | `sendlocallist` | Core | Done |
 | SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Planned |
-| SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Planned |
+| SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Done |
 | SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams | Planned |
 | SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display | Planned |
 | SetMonitoringBase | 1.77 | `setmonitoringbase` | Provisioning | Done |
@@ -227,7 +227,7 @@ message.
 | UpdateDynamicSchedule | 1.88 | `updatedynamicschedule` | Smart charging | Planned |
 | UpdateFirmware | 1.89 | `updatefirmware` | Firmware and display | Planned |
 | UsePriorityCharging | 1.90 | `useprioritycharging` | Smart charging | Planned |
-| VatNumberValidation | 1.91 | `vatnumbervalidation` | Tariff and cost | Planned |
+| VatNumberValidation | 1.91 | `vatnumbervalidation` | Tariff and cost | Done |
 
 ## Development
 
