@@ -12,7 +12,7 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 77 of the 91 messages
+> **Status:** In development, with no release yet. 91 of the 91 messages
 > are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
 > request that adds each group and its status.
 
@@ -137,10 +137,10 @@ message.
 
 | Message | Section | Package | Group | Status |
 |---|---|---|---|---|
-| AdjustPeriodicEventStream | 1.1 | `adjustperiodiceventstream` | DER, battery swap and streams | Planned |
-| AFRRSignal | 1.2 | `afrrsignal` | DER, battery swap and streams | Planned |
+| AdjustPeriodicEventStream | 1.1 | `adjustperiodiceventstream` | DER, battery swap and streams | Done |
+| AFRRSignal | 1.2 | `afrrsignal` | DER, battery swap and streams | Done |
 | Authorize | 1.3 | `authorize` | Core | Done |
-| BatterySwap | 1.4 | `batteryswap` | DER, battery swap and streams | Planned |
+| BatterySwap | 1.4 | `batteryswap` | DER, battery swap and streams | Done |
 | BootNotification | 1.5 | `bootnotification` | Core | Done |
 | CancelReservation | 1.6 | `cancelreservation` | Transactions | Done |
 | CertificateSigned | 1.7 | `certificatesigned` | Security | Done |
@@ -148,12 +148,12 @@ message.
 | ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost | Done |
 | ClearCache | 1.10 | `clearcache` | Core | Done |
 | ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging | Done |
-| ClearDERControl | 1.12 | `cleardercontrol` | DER, battery swap and streams | Planned |
+| ClearDERControl | 1.12 | `cleardercontrol` | DER, battery swap and streams | Done |
 | ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display | Done |
 | ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging | Done |
 | ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost | Done |
 | ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning | Done |
-| ClosePeriodicEventStream | 1.17 | `closeperiodiceventstream` | DER, battery swap and streams | Planned |
+| ClosePeriodicEventStream | 1.17 | `closeperiodiceventstream` | DER, battery swap and streams | Done |
 | CostUpdated | 1.18 | `costupdated` | Tariff and cost | Done |
 | CustomerInformation | 1.19 | `customerinformation` | Provisioning | Done |
 | DataTransfer | 1.20 | `datatransfer` | Core | Done |
@@ -165,13 +165,13 @@ message.
 | GetCertificateStatus | 1.26 | `getcertificatestatus` | Security | Done |
 | GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging | Done |
 | GetCompositeSchedule | 1.28 | `getcompositeschedule` | Smart charging | Done |
-| GetDERControl | 1.29 | `getdercontrol` | DER, battery swap and streams | Planned |
+| GetDERControl | 1.29 | `getdercontrol` | DER, battery swap and streams | Done |
 | GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display | Done |
 | GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security | Done |
 | GetLocalListVersion | 1.32 | `getlocallistversion` | Core | Done |
 | GetLog | 1.33 | `getlog` | Provisioning | Done |
 | GetMonitoringReport | 1.34 | `getmonitoringreport` | Provisioning | Done |
-| GetPeriodicEventStream | 1.35 | `getperiodiceventstream` | DER, battery swap and streams | Planned |
+| GetPeriodicEventStream | 1.35 | `getperiodiceventstream` | DER, battery swap and streams | Done |
 | GetReport | 1.36 | `getreport` | Provisioning | Done |
 | GetTariffs | 1.37 | `gettariffs` | Tariff and cost | Done |
 | GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions | Done |
@@ -183,25 +183,25 @@ message.
 | NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging | Done |
 | NotifyChargingLimit | 1.45 | `notifycharginglimit` | Smart charging | Done |
 | NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning | Done |
-| NotifyDERAlarm | 1.47 | `notifyderalarm` | DER, battery swap and streams | Planned |
-| NotifyDERStartStop | 1.48 | `notifyderstartstop` | DER, battery swap and streams | Planned |
+| NotifyDERAlarm | 1.47 | `notifyderalarm` | DER, battery swap and streams | Done |
+| NotifyDERStartStop | 1.48 | `notifyderstartstop` | DER, battery swap and streams | Done |
 | NotifyDisplayMessages | 1.49 | `notifydisplaymessages` | Firmware and display | Done |
 | NotifyEVChargingNeeds | 1.50 | `notifyevchargingneeds` | Smart charging | Done |
 | NotifyEVChargingSchedule | 1.51 | `notifyevchargingschedule` | Smart charging | Done |
 | NotifyEvent | 1.52 | `notifyevent` | Provisioning | Done |
 | NotifyMonitoringReport | 1.53 | `notifymonitoringreport` | Provisioning | Done |
-| NotifyPeriodicEventStream | 1.54 | `notifyperiodiceventstream` | DER, battery swap and streams | Planned |
+| NotifyPeriodicEventStream | 1.54 | `notifyperiodiceventstream` | DER, battery swap and streams | Done |
 | NotifyPriorityCharging | 1.55 | `notifyprioritycharging` | Smart charging | Done |
 | NotifyReport | 1.56 | `notifyreport` | Provisioning | Done |
 | NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost | Done |
 | NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost | Done |
-| OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams | Planned |
+| OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams | Done |
 | PublishFirmware | 1.60 | `publishfirmware` | Firmware and display | Done |
 | PublishFirmwareStatusNotification | 1.61 | `publishfirmwarestatusnotification` | Firmware and display | Done |
 | PullDynamicScheduleUpdate | 1.62 | `pulldynamicscheduleupdate` | Smart charging | Done |
 | ReportChargingProfiles | 1.63 | `reportchargingprofiles` | Smart charging | Done |
-| ReportDERControl | 1.64 | `reportdercontrol` | DER, battery swap and streams | Planned |
-| RequestBatterySwap | 1.65 | `requestbatteryswap` | DER, battery swap and streams | Planned |
+| ReportDERControl | 1.64 | `reportdercontrol` | DER, battery swap and streams | Done |
+| RequestBatterySwap | 1.65 | `requestbatteryswap` | DER, battery swap and streams | Done |
 | RequestStartTransaction | 1.66 | `requeststarttransaction` | Transactions | Done |
 | RequestStopTransaction | 1.67 | `requeststoptransaction` | Transactions | Done |
 | ReservationStatusUpdate | 1.68 | `reservationstatusupdate` | Transactions | Done |
@@ -211,7 +211,7 @@ message.
 | SendLocalList | 1.72 | `sendlocallist` | Core | Done |
 | SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Done |
 | SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Done |
-| SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams | Planned |
+| SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams | Done |
 | SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display | Done |
 | SetMonitoringBase | 1.77 | `setmonitoringbase` | Provisioning | Done |
 | SetMonitoringLevel | 1.78 | `setmonitoringlevel` | Provisioning | Done |
