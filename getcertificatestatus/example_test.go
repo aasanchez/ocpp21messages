@@ -72,9 +72,10 @@ func ExampleNewRequest() {
 }
 
 // ExampleNewResponse builds a response with its required fields. Build each
-// field with its constructor in ocpp21types.
+// field with its constructor in ocpp21types. A response with status Accepted
+// also needs ocspResult.
 func ExampleNewResponse() {
-	status := types.GetCertificateStatusEnumTypeAccepted
+	status := types.GetCertificateStatusEnumTypeFailed
 
 	response, err := getcertificatestatus.NewResponse(
 		getcertificatestatus.ResponseFields{
@@ -92,5 +93,5 @@ func ExampleNewResponse() {
 
 	fmt.Println("status:", response.Status())
 	// Output:
-	// status: Accepted
+	// status: Failed
 }

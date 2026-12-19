@@ -143,7 +143,7 @@ func responseAllFields() getcertificatestatus.ResponseFields {
 // set.
 func responseRequiredFields() getcertificatestatus.ResponseFields {
 	return getcertificatestatus.ResponseFields{
-		Status:     types.GetCertificateStatusEnumTypeAccepted,
+		Status:     types.GetCertificateStatusEnumTypeFailed,
 		OcspResult: nil,
 		StatusInfo: nil,
 		CustomData: nil,
@@ -244,6 +244,14 @@ func TestNewResponse_Errors(t *testing.T) {
 			},
 			field: "status",
 			want:  types.ErrInvalidValue,
+		},
+		{
+			name: "ocspResult absent when status Accepted",
+			edit: func(fields *getcertificatestatus.ResponseFields) {
+				fields.OcspResult = nil
+			},
+			field: "ocspResult",
+			want:  types.ErrEmptyValue,
 		},
 	}
 
