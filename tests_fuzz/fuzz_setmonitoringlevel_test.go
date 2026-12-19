@@ -15,11 +15,15 @@ import (
 func FuzzSetMonitoringLevelRequest(f *testing.F) {
 	const (
 		severityMin      = 0
+		severityMax      = 9
 		severityBelowMin = -1
+		severityAboveMax = 10
 	)
 
 	f.Add(severityMin)
+	f.Add(severityMax)
 	f.Add(severityBelowMin)
+	f.Add(severityAboveMax)
 
 	f.Fuzz(
 		func(
@@ -31,7 +35,7 @@ func FuzzSetMonitoringLevelRequest(f *testing.F) {
 			var failing []string
 
 			severityItem := integerOrSkip(t, severity)
-			severityBad := severity < severityMin
+			severityBad := severity < severityMin || severity > severityMax
 			fields.Severity = severityItem
 			failing = failIf(failing, "severity", severityBad)
 

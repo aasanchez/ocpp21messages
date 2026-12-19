@@ -1498,7 +1498,7 @@ func RequestStartTransactionRequest() requeststarttransaction.RequestFields {
 		EvseId:          new(testutil.Integer(validInteger)),
 		RemoteStartId:   testutil.Integer(validInteger),
 		IdToken:         testutil.IdTokenType(),
-		ChargingProfile: new(testutil.ChargingProfileType()),
+		ChargingProfile: new(testutil.TxProfile()),
 		GroupIdToken:    new(testutil.IdTokenType()),
 		CustomData:      new(testutil.CustomDataType()),
 	}
