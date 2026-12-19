@@ -285,3 +285,87 @@ func TestNewResponse_Errors(t *testing.T) {
 		})
 	}
 }
+
+func TestNewRequest_DuplicateIdToken(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		item types.AuthorizationData
+		want error
+	}{
+		{
+			name: "same value and type",
+			item: authorizationData(t, "id1", "s"),
+			want: types.ErrInvalidValue,
+		},
+		{
+			name: "same value in other case",
+			item: authorizationData(t, "ID1", "s"),
+			want: types.ErrInvalidValue,
+		},
+		{
+			name: "same value, other type",
+			item: authorizationData(t, "id1", "Other"),
+			want: nil,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
+			fields := requestAllFields()
+			fields.LocalAuthorizationList = append(
+				fields.LocalAuthorizationList,
+				test.item,
+			)
+
+			_, err := sendlocallist.NewRequest(fields)
+			if test.want == nil {
+				testutil.RequireNoError(t, err)
+
+				return
+			}
+
+			testutil.RequireFieldError(
+				t,
+				err,
+				"localAuthorizationList[1].idToken",
+				test.want,
+			)
+		})
+	}
+}
+
+// authorizationData returns an AuthorizationData whose IdToken has the
+// value idToken and the type idTokenType.
+func authorizationData(
+	t *testing.T,
+	idToken, idTokenType string,
+) types.AuthorizationData {
+	t.Helper()
+
+	value, err := types.NewIdentifierString255(idToken)
+	testutil.RequireNoError(t, err)
+
+	kind, err := types.NewString20(idTokenType)
+	testutil.RequireNoError(t, err)
+
+	token, err := types.NewIdTokenType(types.IdTokenTypeFields{
+		IdToken:        value,
+		Type:           kind,
+		AdditionalInfo: nil,
+		CustomData:     nil,
+	})
+	testutil.RequireNoError(t, err)
+
+	item, err := types.NewAuthorizationData(types.AuthorizationDataFields{
+		IdTokenInfo: nil,
+		IdToken:     token,
+		CustomData:  nil,
+	})
+	testutil.RequireNoError(t, err)
+
+	return item
+}
