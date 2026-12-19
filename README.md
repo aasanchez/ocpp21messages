@@ -12,9 +12,10 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 91 of the 91 messages
-> are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
-> request that adds each group and its status.
+> **Status:** Stable - v1.0.0. The module has all 91 messages of Part 2,
+> section 1, checked against the official JSON schemas of Part 3.
+> [Spec Coverage](#spec-coverage) lists the 91 messages and the pull request
+> that adds each group. [CHANGELOG.md](CHANGELOG.md) lists each change.
 
 ## Overview
 
@@ -57,8 +58,8 @@ go get github.com/aasanchez/ocpp21messages
 
 ## Versioning
 
-The exported API will follow [Semantic Versioning](https://semver.org/).
-v1.0.0 will be the first stable release. The module path has no
+The exported API follows [Semantic Versioning](https://semver.org/).
+v1.0.0 is the first stable release. The module path has no
 major-version suffix: it stays `github.com/aasanchez/ocpp21messages`.
 
 ## Usage
