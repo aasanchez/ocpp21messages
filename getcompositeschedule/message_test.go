@@ -175,7 +175,7 @@ func responseAllFields() getcompositeschedule.ResponseFields {
 // set.
 func responseRequiredFields() getcompositeschedule.ResponseFields {
 	return getcompositeschedule.ResponseFields{
-		Status:     types.GenericStatusEnumTypeAccepted,
+		Status:     types.GenericStatusEnumTypeRejected,
 		StatusInfo: nil,
 		Schedule:   nil,
 		CustomData: nil,
@@ -279,6 +279,14 @@ func TestNewResponse_Errors(t *testing.T) {
 			},
 			field: "schedule",
 			want:  nil,
+		},
+		{
+			name: "schedule absent when status Accepted",
+			edit: func(fields *getcompositeschedule.ResponseFields) {
+				fields.Schedule = nil
+			},
+			field: "schedule",
+			want:  types.ErrEmptyValue,
 		},
 	}
 
