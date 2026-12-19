@@ -84,3 +84,8 @@ section and links the pull request.
   pointers, and the cardinality and bounds that each field godoc states.
   They found no difference
   ([#11](https://github.com/aasanchez/ocpp21messages/pull/11)).
+- Fuzz, race and benchmark suites for every message: 129 fuzzers of the
+  integer ranges, list sizes and enumeration fields, a race test and a
+  benchmark of each Request and Response, built from the samples of
+  `internal/testutil/sample`
+  ([#12](https://github.com/aasanchez/ocpp21messages/pull/12)).

@@ -257,10 +257,20 @@ make pkgsite        # Local documentation server on port 8080
 `go test ./...` runs the unit tests and the example tests. The opt-in
 suites need a build tag, so a plain `go test ./...` leaves them out:
 
-- Fuzz tests: `./tests_fuzz`, build tag `fuzz` (`make test-fuzz`).
+- Fuzz tests: `./tests_fuzz`, build tag `fuzz` (`make test-fuzz`). One
+  fuzzer for each message part with a rule of its own (129): it fuzzes the
+  integer ranges, the number of items of each list and the enumeration
+  fields, and checks that the constructor fails for exactly the fields
+  that break a rule.
 - Benchmarks: `./tests_benchmark`, build tag `bench` (`make test-bench`).
+  `BenchmarkNew` measures the constructor of each message part, with every
+  field set.
 - Race tests: `./tests_race`, build tag `race`. `make test-race` runs them
-  and every other test with the race detector.
+  and every other test with the race detector. `TestRace_Messages` changes
+  the fields of each message part while other goroutines read the message.
+
+The three suites start from `internal/testutil/sample`, which builds a
+valid Request and Response of each message with every field set.
 
 CI runs the race detector on every pull request and compiles the fuzz and
 benchmark suites. The Weekly workflow runs all of them.
@@ -322,6 +332,7 @@ ocpp21messages/
 │   └── doc.go                         # Package documentation
 ├── internal/check/                    # Error helpers and class checks
 ├── internal/clone/                    # Copies of pointers and slices
+├── internal/testutil/                 # Test values; sample/ builds every message
 ├── testdata/schemas/                  # The 181 official JSON schemas
 ├── tests_fuzz/                        # Fuzz tests (build tag: fuzz)
 ├── tests_race/                        # Race tests (build tag: race)

@@ -94,12 +94,17 @@ linters:
         linters:
           - misspell
         source: 'specifiy'
-      # The test builders hold one line for each field of each class, with
-      # the spec names, which can be long.
-      - path: internal/testutil/classes\.go
+      # The test builders hold one line for each field of each class and of
+      # each message, with the spec names, which can be long.
+      - path: internal/testutil/(classes|sample/sample)\.go
         linters:
           - revive
         text: "line-length-limit"
+      # Each fuzzer follows one pattern: one block for each rule of its
+      # message part.
+      - path: '^tests_fuzz/fuzz_[a-z0-9]+_test\.go$'
+        linters:
+          - dupl
       # A request and its response, and their tests, have the same shape on
       # purpose: one pattern for every message.
       - path: '^[a-z0-9]+/(message_test|request|response)\.go$'

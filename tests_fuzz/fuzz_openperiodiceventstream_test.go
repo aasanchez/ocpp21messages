@@ -1,0 +1,37 @@
+//go:build fuzz
+
+package testsfuzz
+
+import (
+	"testing"
+
+	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
+	"github.com/aasanchez/ocpp21messages/openperiodiceventstream"
+	types "github.com/aasanchez/ocpp21types"
+)
+
+// FuzzOpenPeriodicEventStreamResponse fuzzes the rules of status in
+// openperiodiceventstream.NewResponse.
+func FuzzOpenPeriodicEventStreamResponse(f *testing.F) {
+	f.Add(string(types.GenericStatusEnumTypeAccepted))
+	f.Add(seedBogus)
+
+	f.Fuzz(
+		func(
+			t *testing.T,
+			status string,
+		) {
+			fields := sample.OpenPeriodicEventStreamResponse()
+
+			var failing []string
+
+			statusItem := types.GenericStatusEnumType(status)
+			statusBad := !statusItem.IsValid()
+			fields.Status = statusItem
+			failing = failIf(failing, "status", statusBad)
+
+			_, err := openperiodiceventstream.NewResponse(fields)
+			requireFailing(t, err, failing)
+		},
+	)
+}
