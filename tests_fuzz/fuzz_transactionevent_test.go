@@ -96,25 +96,36 @@ func FuzzTransactionEventRequest(f *testing.F) {
 	)
 }
 
-// FuzzTransactionEventResponse fuzzes the rules of updatedPersonalMessageExtra
-// in transactionevent.NewResponse.
+// FuzzTransactionEventResponse fuzzes the rules of chargingPriority and
+// updatedPersonalMessageExtra in transactionevent.NewResponse.
 func FuzzTransactionEventResponse(f *testing.F) {
 	const (
+		priorityMin          = -9
+		priorityMax          = 9
+		priorityAboveMax     = 10
 		messageExtraTooMany  = 5
 		messageExtraMaxItems = 4
 	)
 
-	f.Add(uint8(seedOneItem))
-	f.Add(uint8(messageExtraTooMany))
+	f.Add(priorityMin, uint8(seedOneItem))
+	f.Add(priorityAboveMax, uint8(messageExtraTooMany))
 
 	f.Fuzz(
 		func(
 			t *testing.T,
+			priority int,
 			messageExtraCount uint8,
 		) {
 			fields := sample.TransactionEventResponse()
 
 			var failing []string
+
+			fields.ChargingPriority = new(integerOrSkip(t, priority))
+			failing = failIf(
+				failing,
+				"chargingPriority",
+				priority < priorityMin || priority > priorityMax,
+			)
 
 			fields.UpdatedPersonalMessageExtra = slices.Repeat(
 				[]types.MessageContentType{
