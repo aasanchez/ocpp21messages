@@ -19,6 +19,8 @@ const (
 	requestPositiveRule = "1 <= val"
 	// requestEvseIdMin is the smallest value of evseId (integer, 1 <= val).
 	requestEvseIdMin = 1
+	// requestPurposeRule is the rule of chargingProfile in section 1.66.1.
+	requestPurposeRule = "ChargingProfilePurpose MUST be set to TxProfile"
 )
 
 // RequestFields holds the fields of a RequestStartTransactionRequest message
@@ -82,6 +84,10 @@ type Request struct {
 //   - chargingProfile: a value built by [types.NewChargingProfileType], not
 //     the zero value ChargingProfileType{}, which breaks the rules of its
 //     type.
+//   - chargingProfile: "ChargingProfilePurpose MUST be set to TxProfile".
+//     Another purpose gives the Field
+//     "chargingProfile.chargingProfilePurpose" and wraps
+//     [types.ErrInvalidValue].
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewRequest does not check them again.
@@ -101,6 +107,7 @@ func NewRequest(fields RequestFields) (Request, error) {
 			fields.ChargingProfile,
 			types.NewChargingProfileType,
 		),
+		checkPurpose(fields.ChargingProfile),
 	)
 	if err != nil {
 		return Request{}, err
@@ -157,4 +164,27 @@ func (r Request) GroupIdToken() *types.IdTokenType {
 // field is absent.
 func (r Request) CustomData() *types.CustomDataType {
 	return clone.Pointer(r.customData)
+}
+
+// checkPurpose returns a [*types.ValidationError] when profile is set and its
+// ChargingProfilePurpose is not TxProfile (section 1.66.1). The zero
+// ChargingProfileType{} has no purpose; [check.OptionalClass] reports it.
+func checkPurpose(profile *types.ChargingProfileType) error {
+	if profile == nil {
+		return nil
+	}
+
+	purpose := profile.ChargingProfilePurpose()
+	if purpose == "" ||
+		purpose == types.ChargingProfilePurposeEnumTypeTxProfile {
+		return nil
+	}
+
+	return check.Invalid(
+		"chargingProfile.chargingProfilePurpose",
+		"ChargingProfilePurposeEnumType",
+		string(purpose),
+		requestPurposeRule,
+		requestSection,
+	)
 }
