@@ -2,7 +2,6 @@ package setmonitoringlevel
 
 import (
 	"errors"
-	"math"
 
 	"github.com/aasanchez/ocpp21messages/internal/check"
 	"github.com/aasanchez/ocpp21messages/internal/clone"
@@ -13,12 +12,15 @@ const (
 	// requestSection is the section of Part 2 that defines
 	// SetMonitoringLevelRequest.
 	requestSection = "Messages 1.78.1"
-	// requestNonNegativeType is an integer field type as the spec writes it.
-	requestNonNegativeType = "integer, 0 <= val"
-	// requestNonNegativeRule is the range of a requestNonNegativeType field.
-	requestNonNegativeRule = "0 <= val"
-	// requestSeverityMin is the smallest value of severity (integer, 0 <= val).
+	// requestSeverityType is the type of severity as the spec writes it.
+	requestSeverityType = "integer, 0 <= val"
+	// requestSeverityRule is the range of severity in section 1.78.1.
+	requestSeverityRule = "The severity range is 0-9, with 0 as the " +
+		"highest and 9 as the lowest severity level."
+	// requestSeverityMin is the smallest value of severity.
 	requestSeverityMin = 0
+	// requestSeverityMax is the largest value of severity.
+	requestSeverityMax = 9
 )
 
 // RequestFields holds the fields of a SetMonitoringLevelRequest message
@@ -70,7 +72,8 @@ type Request struct {
 // fields. It returns an error that joins one [*types.ValidationError] for each
 // rule that fails (see [types.ValidationErrors]), and then the zero Request.
 // Each Field is the path of the field in the message. The rules:
-//   - severity: integer, 0 <= val.
+//   - severity: integer from 0 to 9: "The severity range is 0-9, with 0 as
+//     the highest and 9 as the lowest severity level."
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewRequest does not check them again.
@@ -78,12 +81,12 @@ func NewRequest(fields RequestFields) (Request, error) {
 	err := errors.Join(
 		check.Integer(
 			"severity",
-			requestNonNegativeType,
-			requestNonNegativeRule,
+			requestSeverityType,
+			requestSeverityRule,
 			requestSection,
 			fields.Severity,
 			requestSeverityMin,
-			math.MaxInt32,
+			requestSeverityMax,
 		),
 	)
 	if err != nil {
