@@ -1,0 +1,18 @@
+# Changelog
+
+This file lists the changes in each release of `ocpp21messages`. The
+version numbers follow [Semantic Versioning](https://semver.org/). v1.0.0
+will be the first release. The module path has no major-version suffix: it
+stays `github.com/aasanchez/ocpp21messages`.
+
+Each release groups its changes the [Conventional
+Changelog](https://github.com/conventional-changelog/conventional-changelog)
+way: breaking changes first, then features, bug fixes, documentation, and
+build and CI. Each line links the pull request that made the change.
+
+Every pull request that changes the public API or a validation rule adds a
+line to the `Unreleased` section, under the heading that fits. A line names
+the message or function, says what changed, cites the OCPP 2.1 Edition 2
+section and links the pull request.
+
+## [Unreleased]
