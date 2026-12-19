@@ -99,7 +99,9 @@ If your change touches pointers or slices:
 
 - Ensure constructors do not store caller-owned references.
 - Verify defensive copies in accessors for pointer and slice fields.
-- Update `./tests_race` to cover the new or changed copies.
+- Keep `internal/testutil/sample` in step with the fields of the message:
+  `./tests_race` changes every pointer and slice of each sample and checks
+  that the message does not change.
 
 ## Opt-in suites
 
