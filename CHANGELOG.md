@@ -75,3 +75,12 @@ section and links the pull request.
   1.4, 1.12, 1.17, 1.29, 1.35, 1.47, 1.48, 1.54, 1.59, 1.64, 1.65 and 1.75):
   the DER control, aFRR, battery swap and periodic event stream messages
   ([#10](https://github.com/aasanchez/ocpp21messages/pull/10)).
+
+### Tests
+
+- Schema conformance tests check every message against the 181 official
+  JSON schemas of Part 3 (2025-01-23), copied into `testdata/schemas/`: the
+  messages, the field names, the Go type of each field, optional fields as
+  pointers, and the cardinality and bounds that each field godoc states.
+  They found no difference
+  ([#11](https://github.com/aasanchez/ocpp21messages/pull/11)).
