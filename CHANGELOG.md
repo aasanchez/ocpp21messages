@@ -67,3 +67,11 @@ section and links the pull request.
   1.60, 1.61, 1.76, 1.87 and 1.89): the firmware update, firmware
   publication and display message messages
   ([#9](https://github.com/aasanchez/ocpp21messages/pull/9)).
+- Messages AdjustPeriodicEventStream, AFRRSignal, BatterySwap,
+  ClearDERControl, ClosePeriodicEventStream, GetDERControl,
+  GetPeriodicEventStream, NotifyDERAlarm, NotifyDERStartStop,
+  NotifyPeriodicEventStream, OpenPeriodicEventStream, ReportDERControl,
+  RequestBatterySwap and SetDERControl (Part 2, Messages, sections 1.1, 1.2,
+  1.4, 1.12, 1.17, 1.29, 1.35, 1.47, 1.48, 1.54, 1.59, 1.64, 1.65 and 1.75):
+  the DER control, aFRR, battery swap and periodic event stream messages
+  ([#10](https://github.com/aasanchez/ocpp21messages/pull/10)).
