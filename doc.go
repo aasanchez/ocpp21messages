@@ -4,8 +4,8 @@
 //
 // This root package holds only the overview. Each message has a package of
 // its own, named after the message in lower case, such as authorize or
-// transactionevent. The module is in development: no message package
-// exists yet.
+// transactionevent. The module is in development: 8 of the 91 messages
+// are done, and the README lists the status of each one.
 //
 // # Scope
 //
