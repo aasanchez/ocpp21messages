@@ -1,6 +1,6 @@
 # This Makefile is shared by ocpp16types, ocpp16messages, ocpp16j,
-# ocpp201types and ocpp21types. Keep the copies the same: the module path
-# comes from go.mod.
+# ocpp201types, ocpp21types and ocpp21messages. Keep the copies the same: the
+# module path comes from go.mod.
 
 MODULE := $(shell go list -m)
 NAME := $(notdir $(MODULE))
