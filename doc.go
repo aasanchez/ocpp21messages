@@ -4,8 +4,9 @@
 //
 // This root package holds only the overview. Each message has a package of
 // its own, named after the message in lower case, such as authorize or
-// transactionevent. The module is in development: 91 of the 91 messages
-// are done, and the README lists the status of each one.
+// transactionevent. The module holds all 91 messages, checked against the
+// official JSON schemas of Part 3, with fuzz, race and benchmark suites.
+// v1.0.0 is the first stable release.
 //
 // # Scope
 //

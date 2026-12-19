@@ -2,7 +2,7 @@
 
 This file lists the changes in each release of `ocpp21messages`. The
 version numbers follow [Semantic Versioning](https://semver.org/). v1.0.0
-will be the first release. The module path has no major-version suffix: it
+is the first release. The module path has no major-version suffix: it
 stays `github.com/aasanchez/ocpp21messages`.
 
 Each release groups its changes the [Conventional
@@ -16,6 +16,15 @@ the message or function, says what changed, cites the OCPP 2.1 Edition 2
 section and links the pull request.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-19
+
+The first stable release. It holds all 91 messages of OCPP 2.1 Edition 2,
+Part 2, section 1, with the errata sheet 2026-09, and the rules that
+section 1 states for their fields. Every field uses the types of
+`ocpp21types` v1.0.0. Tests check every message against the official JSON
+schemas of Part 3, and fuzz, race and benchmark suites cover every
+constructor.
 
 ### Features
 
@@ -89,3 +98,6 @@ section and links the pull request.
   benchmark of each Request and Response, built from the samples of
   `internal/testutil/sample`
   ([#12](https://github.com/aasanchez/ocpp21messages/pull/12)).
+
+[Unreleased]: https://github.com/aasanchez/ocpp21messages/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/aasanchez/ocpp21messages/releases/tag/v1.0.0
