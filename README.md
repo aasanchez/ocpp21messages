@@ -12,7 +12,7 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 54 of the 91 messages
+> **Status:** In development, with no release yet. 68 of the 91 messages
 > are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
 > request that adds each group and its status.
 
@@ -147,10 +147,10 @@ message.
 | ChangeAvailability | 1.8 | `changeavailability` | Transactions | Done |
 | ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost | Done |
 | ClearCache | 1.10 | `clearcache` | Core | Done |
-| ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging | Planned |
+| ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging | Done |
 | ClearDERControl | 1.12 | `cleardercontrol` | DER, battery swap and streams | Planned |
 | ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display | Planned |
-| ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging | Planned |
+| ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging | Done |
 | ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost | Done |
 | ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning | Done |
 | ClosePeriodicEventStream | 1.17 | `closeperiodiceventstream` | DER, battery swap and streams | Planned |
@@ -163,8 +163,8 @@ message.
 | GetBaseReport | 1.24 | `getbasereport` | Provisioning | Done |
 | GetCertificateChainStatus | 1.25 | `getcertificatechainstatus` | Security | Done |
 | GetCertificateStatus | 1.26 | `getcertificatestatus` | Security | Done |
-| GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging | Planned |
-| GetCompositeSchedule | 1.28 | `getcompositeschedule` | Smart charging | Planned |
+| GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging | Done |
+| GetCompositeSchedule | 1.28 | `getcompositeschedule` | Smart charging | Done |
 | GetDERControl | 1.29 | `getdercontrol` | DER, battery swap and streams | Planned |
 | GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display | Planned |
 | GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security | Done |
@@ -180,26 +180,26 @@ message.
 | InstallCertificate | 1.41 | `installcertificate` | Security | Done |
 | LogStatusNotification | 1.42 | `logstatusnotification` | Provisioning | Done |
 | MeterValues | 1.43 | `metervalues` | Transactions | Done |
-| NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging | Planned |
-| NotifyChargingLimit | 1.45 | `notifycharginglimit` | Smart charging | Planned |
+| NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging | Done |
+| NotifyChargingLimit | 1.45 | `notifycharginglimit` | Smart charging | Done |
 | NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning | Done |
 | NotifyDERAlarm | 1.47 | `notifyderalarm` | DER, battery swap and streams | Planned |
 | NotifyDERStartStop | 1.48 | `notifyderstartstop` | DER, battery swap and streams | Planned |
 | NotifyDisplayMessages | 1.49 | `notifydisplaymessages` | Firmware and display | Planned |
-| NotifyEVChargingNeeds | 1.50 | `notifyevchargingneeds` | Smart charging | Planned |
-| NotifyEVChargingSchedule | 1.51 | `notifyevchargingschedule` | Smart charging | Planned |
+| NotifyEVChargingNeeds | 1.50 | `notifyevchargingneeds` | Smart charging | Done |
+| NotifyEVChargingSchedule | 1.51 | `notifyevchargingschedule` | Smart charging | Done |
 | NotifyEvent | 1.52 | `notifyevent` | Provisioning | Done |
 | NotifyMonitoringReport | 1.53 | `notifymonitoringreport` | Provisioning | Done |
 | NotifyPeriodicEventStream | 1.54 | `notifyperiodiceventstream` | DER, battery swap and streams | Planned |
-| NotifyPriorityCharging | 1.55 | `notifyprioritycharging` | Smart charging | Planned |
+| NotifyPriorityCharging | 1.55 | `notifyprioritycharging` | Smart charging | Done |
 | NotifyReport | 1.56 | `notifyreport` | Provisioning | Done |
 | NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost | Done |
 | NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost | Done |
 | OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams | Planned |
 | PublishFirmware | 1.60 | `publishfirmware` | Firmware and display | Planned |
 | PublishFirmwareStatusNotification | 1.61 | `publishfirmwarestatusnotification` | Firmware and display | Planned |
-| PullDynamicScheduleUpdate | 1.62 | `pulldynamicscheduleupdate` | Smart charging | Planned |
-| ReportChargingProfiles | 1.63 | `reportchargingprofiles` | Smart charging | Planned |
+| PullDynamicScheduleUpdate | 1.62 | `pulldynamicscheduleupdate` | Smart charging | Done |
+| ReportChargingProfiles | 1.63 | `reportchargingprofiles` | Smart charging | Done |
 | ReportDERControl | 1.64 | `reportdercontrol` | DER, battery swap and streams | Planned |
 | RequestBatterySwap | 1.65 | `requestbatteryswap` | DER, battery swap and streams | Planned |
 | RequestStartTransaction | 1.66 | `requeststarttransaction` | Transactions | Done |
@@ -209,7 +209,7 @@ message.
 | Reset | 1.70 | `reset` | Provisioning | Done |
 | SecurityEventNotification | 1.71 | `securityeventnotification` | Security | Done |
 | SendLocalList | 1.72 | `sendlocallist` | Core | Done |
-| SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Planned |
+| SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Done |
 | SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Done |
 | SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams | Planned |
 | SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display | Planned |
@@ -224,9 +224,9 @@ message.
 | TriggerMessage | 1.85 | `triggermessage` | Transactions | Done |
 | UnlockConnector | 1.86 | `unlockconnector` | Transactions | Done |
 | UnpublishFirmware | 1.87 | `unpublishfirmware` | Firmware and display | Planned |
-| UpdateDynamicSchedule | 1.88 | `updatedynamicschedule` | Smart charging | Planned |
+| UpdateDynamicSchedule | 1.88 | `updatedynamicschedule` | Smart charging | Done |
 | UpdateFirmware | 1.89 | `updatefirmware` | Firmware and display | Planned |
-| UsePriorityCharging | 1.90 | `useprioritycharging` | Smart charging | Planned |
+| UsePriorityCharging | 1.90 | `useprioritycharging` | Smart charging | Done |
 | VatNumberValidation | 1.91 | `vatnumbervalidation` | Tariff and cost | Done |
 
 ## Development

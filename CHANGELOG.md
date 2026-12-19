@@ -51,3 +51,12 @@ section and links the pull request.
   VatNumberValidation (Part 2, Messages, sections 1.9, 1.15, 1.18, 1.37,
   1.57, 1.58, 1.74 and 1.91): the tariff, cost, settlement and payment
   messages ([#7](https://github.com/aasanchez/ocpp21messages/pull/7)).
+- Messages ClearChargingProfile, ClearedChargingLimit,
+  GetChargingProfiles, GetCompositeSchedule, NotifyAllowedEnergyTransfer,
+  NotifyChargingLimit, NotifyEVChargingNeeds, NotifyEVChargingSchedule,
+  NotifyPriorityCharging, PullDynamicScheduleUpdate, ReportChargingProfiles,
+  SetChargingProfile, UpdateDynamicSchedule and UsePriorityCharging (Part 2,
+  Messages, sections 1.11, 1.14, 1.27, 1.28, 1.44, 1.45, 1.50, 1.51, 1.55,
+  1.62, 1.63, 1.73, 1.88 and 1.90): the smart charging, charging limit, EV
+  charging needs and dynamic schedule messages
+  ([#8](https://github.com/aasanchez/ocpp21messages/pull/8)).
