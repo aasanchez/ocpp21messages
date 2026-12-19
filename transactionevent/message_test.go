@@ -28,6 +28,16 @@ const (
 	// updatedPersonalMessageExtraTooMany is one item more than the maximum of
 	// updatedPersonalMessageExtra (0..4).
 	updatedPersonalMessageExtraTooMany = 5
+	// chargingPriorityBelowRange is a value of chargingPriority below the
+	// range -9 to 9.
+	chargingPriorityBelowRange = -10
+	// chargingPriorityAboveRange is a value of chargingPriority above the
+	// range -9 to 9.
+	chargingPriorityAboveRange = 10
+	// chargingPriorityLowest is the lowest chargingPriority.
+	chargingPriorityLowest = -9
+	// chargingPriorityHighest is the highest chargingPriority.
+	chargingPriorityHighest = 9
 )
 
 // requestAllFields returns RequestFields with every field set: optional fields
@@ -479,7 +489,7 @@ func TestNewResponse_Copies(t *testing.T) {
 	requireResponse(t, message, responseAllFields())
 }
 
-//nolint:funlen // A table of test cases.
+//nolint:funlen,revive // A table of test cases.
 func TestNewResponse_Errors(t *testing.T) {
 	t.Parallel()
 
@@ -489,6 +499,26 @@ func TestNewResponse_Errors(t *testing.T) {
 		field string
 		want  error
 	}{
+		{
+			name: "chargingPriority below range",
+			edit: func(fields *transactionevent.ResponseFields) {
+				fields.ChargingPriority = new(
+					testutil.Integer(chargingPriorityBelowRange),
+				)
+			},
+			field: "chargingPriority",
+			want:  types.ErrInvalidValue,
+		},
+		{
+			name: "chargingPriority above range",
+			edit: func(fields *transactionevent.ResponseFields) {
+				fields.ChargingPriority = new(
+					testutil.Integer(chargingPriorityAboveRange),
+				)
+			},
+			field: "chargingPriority",
+			want:  types.ErrInvalidValue,
+		},
 		{
 			name: "idTokenInfo zero value",
 			edit: func(fields *transactionevent.ResponseFields) {
@@ -542,5 +572,18 @@ func TestNewResponse_Errors(t *testing.T) {
 				transactionevent.Response{},
 			)
 		})
+	}
+}
+
+func TestNewResponse_ChargingPriorityRange(t *testing.T) {
+	t.Parallel()
+
+	priorities := []int{chargingPriorityLowest, chargingPriorityHighest}
+	for _, priority := range priorities {
+		fields := responseAllFields()
+		fields.ChargingPriority = new(testutil.Integer(priority))
+
+		_, err := transactionevent.NewResponse(fields)
+		testutil.RequireNoError(t, err)
 	}
 }
