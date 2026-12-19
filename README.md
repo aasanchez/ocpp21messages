@@ -265,6 +265,22 @@ suites need a build tag, so a plain `go test ./...` leaves them out:
 CI runs the race detector on every pull request and compiles the fuzz and
 benchmark suites. The Weekly workflow runs all of them.
 
+The unit tests include schema conformance tests
+(`schema_conformance_test.go`). They read the 181 official JSON schemas
+of OCPP 2.1 from `testdata/schemas` (the 2025-01-23 files, copied
+unchanged, the same as in `ocpp21types`) and check that:
+
+- the schemas and the packages hold the same 91 messages: a request and a
+  response for 90 of them, and only a request for the SEND message
+  NotifyPeriodicEventStream;
+- each `RequestFields` and `ResponseFields` struct has one field for each
+  property of its schema, with the same name, Go type, cardinality, string
+  length and bounds;
+- no schema allows properties beyond the ones it lists.
+
+The schemas name Edition 1. The module follows the text of Edition 2. The
+tests found no difference between the two for the messages.
+
 ### CI
 
 GitHub Actions runs these workflows. They are the same as in `ocpp21types`,
@@ -306,6 +322,7 @@ ocpp21messages/
 │   └── doc.go                         # Package documentation
 ├── internal/check/                    # Error helpers and class checks
 ├── internal/clone/                    # Copies of pointers and slices
+├── testdata/schemas/                  # The 181 official JSON schemas
 ├── tests_fuzz/                        # Fuzz tests (build tag: fuzz)
 ├── tests_race/                        # Race tests (build tag: race)
 ├── tests_benchmark/                   # Benchmarks (build tag: bench)
