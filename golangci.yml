@@ -90,6 +90,10 @@ linters:
         linters:
           - misspell
         source: 'usally'
+      - path: triggermessage/request\.go
+        linters:
+          - misspell
+        source: 'specifiy'
       # The test builders hold one line for each field of each class, with
       # the spec names, which can be long.
       - path: internal/testutil/classes\.go

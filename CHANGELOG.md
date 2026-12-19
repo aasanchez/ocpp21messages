@@ -39,3 +39,10 @@ section and links the pull request.
   and SignCertificate (Part 2, Messages, sections 1.7, 1.21, 1.23, 1.25,
   1.26, 1.31, 1.41, 1.71 and 1.82): the certificate and security event
   messages ([#5](https://github.com/aasanchez/ocpp21messages/pull/5)).
+- Messages CancelReservation, ChangeAvailability, GetTransactionStatus,
+  MeterValues, RequestStartTransaction, RequestStopTransaction,
+  ReservationStatusUpdate, ReserveNow, TransactionEvent, TriggerMessage and
+  UnlockConnector (Part 2, Messages, sections 1.6, 1.8, 1.38, 1.43, 1.66,
+  1.67, 1.68, 1.69, 1.84, 1.85 and 1.86): the transaction, metering, remote
+  control, availability and reservation messages
+  ([#6](https://github.com/aasanchez/ocpp21messages/pull/6)).

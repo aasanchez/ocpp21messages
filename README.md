@@ -12,7 +12,7 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 35 of the 91 messages
+> **Status:** In development, with no release yet. 46 of the 91 messages
 > are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
 > request that adds each group and its status.
 
@@ -142,9 +142,9 @@ message.
 | Authorize | 1.3 | `authorize` | Core | Done |
 | BatterySwap | 1.4 | `batteryswap` | DER, battery swap and streams | Planned |
 | BootNotification | 1.5 | `bootnotification` | Core | Done |
-| CancelReservation | 1.6 | `cancelreservation` | Transactions | Planned |
+| CancelReservation | 1.6 | `cancelreservation` | Transactions | Done |
 | CertificateSigned | 1.7 | `certificatesigned` | Security | Done |
-| ChangeAvailability | 1.8 | `changeavailability` | Transactions | Planned |
+| ChangeAvailability | 1.8 | `changeavailability` | Transactions | Done |
 | ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost | Planned |
 | ClearCache | 1.10 | `clearcache` | Core | Done |
 | ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging | Planned |
@@ -174,12 +174,12 @@ message.
 | GetPeriodicEventStream | 1.35 | `getperiodiceventstream` | DER, battery swap and streams | Planned |
 | GetReport | 1.36 | `getreport` | Provisioning | Done |
 | GetTariffs | 1.37 | `gettariffs` | Tariff and cost | Planned |
-| GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions | Planned |
+| GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions | Done |
 | GetVariables | 1.39 | `getvariables` | Provisioning | Done |
 | Heartbeat | 1.40 | `heartbeat` | Core | Done |
 | InstallCertificate | 1.41 | `installcertificate` | Security | Done |
 | LogStatusNotification | 1.42 | `logstatusnotification` | Provisioning | Done |
-| MeterValues | 1.43 | `metervalues` | Transactions | Planned |
+| MeterValues | 1.43 | `metervalues` | Transactions | Done |
 | NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging | Planned |
 | NotifyChargingLimit | 1.45 | `notifycharginglimit` | Smart charging | Planned |
 | NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning | Done |
@@ -202,10 +202,10 @@ message.
 | ReportChargingProfiles | 1.63 | `reportchargingprofiles` | Smart charging | Planned |
 | ReportDERControl | 1.64 | `reportdercontrol` | DER, battery swap and streams | Planned |
 | RequestBatterySwap | 1.65 | `requestbatteryswap` | DER, battery swap and streams | Planned |
-| RequestStartTransaction | 1.66 | `requeststarttransaction` | Transactions | Planned |
-| RequestStopTransaction | 1.67 | `requeststoptransaction` | Transactions | Planned |
-| ReservationStatusUpdate | 1.68 | `reservationstatusupdate` | Transactions | Planned |
-| ReserveNow | 1.69 | `reservenow` | Transactions | Planned |
+| RequestStartTransaction | 1.66 | `requeststarttransaction` | Transactions | Done |
+| RequestStopTransaction | 1.67 | `requeststoptransaction` | Transactions | Done |
+| ReservationStatusUpdate | 1.68 | `reservationstatusupdate` | Transactions | Done |
+| ReserveNow | 1.69 | `reservenow` | Transactions | Done |
 | Reset | 1.70 | `reset` | Provisioning | Done |
 | SecurityEventNotification | 1.71 | `securityeventnotification` | Security | Done |
 | SendLocalList | 1.72 | `sendlocallist` | Core | Done |
@@ -220,9 +220,9 @@ message.
 | SetVariables | 1.81 | `setvariables` | Provisioning | Done |
 | SignCertificate | 1.82 | `signcertificate` | Security | Done |
 | StatusNotification | 1.83 | `statusnotification` | Core | Done |
-| TransactionEvent | 1.84 | `transactionevent` | Transactions | Planned |
-| TriggerMessage | 1.85 | `triggermessage` | Transactions | Planned |
-| UnlockConnector | 1.86 | `unlockconnector` | Transactions | Planned |
+| TransactionEvent | 1.84 | `transactionevent` | Transactions | Done |
+| TriggerMessage | 1.85 | `triggermessage` | Transactions | Done |
+| UnlockConnector | 1.86 | `unlockconnector` | Transactions | Done |
 | UnpublishFirmware | 1.87 | `unpublishfirmware` | Firmware and display | Planned |
 | UpdateDynamicSchedule | 1.88 | `updatedynamicschedule` | Smart charging | Planned |
 | UpdateFirmware | 1.89 | `updatefirmware` | Firmware and display | Planned |
