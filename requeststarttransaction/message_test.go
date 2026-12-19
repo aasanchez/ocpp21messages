@@ -24,7 +24,7 @@ func requestAllFields() requeststarttransaction.RequestFields {
 		EvseId:          new(testutil.Integer(validInteger)),
 		RemoteStartId:   testutil.Integer(validInteger),
 		IdToken:         testutil.IdTokenType(),
-		ChargingProfile: new(testutil.ChargingProfileType()),
+		ChargingProfile: new(testutil.TxProfile()),
 		GroupIdToken:    new(testutil.IdTokenType()),
 		CustomData:      new(testutil.CustomDataType()),
 	}
@@ -146,6 +146,14 @@ func TestNewRequest_Errors(t *testing.T) {
 			},
 			field: "chargingProfile",
 			want:  nil,
+		},
+		{
+			name: "chargingProfile purpose not TxProfile",
+			edit: func(fields *requeststarttransaction.RequestFields) {
+				fields.ChargingProfile = new(testutil.ChargingProfileType())
+			},
+			field: "chargingProfile.chargingProfilePurpose",
+			want:  types.ErrInvalidValue,
 		},
 	}
 
