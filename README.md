@@ -12,7 +12,7 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 68 of the 91 messages
+> **Status:** In development, with no release yet. 77 of the 91 messages
 > are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
 > request that adds each group and its status.
 
@@ -149,7 +149,7 @@ message.
 | ClearCache | 1.10 | `clearcache` | Core | Done |
 | ClearChargingProfile | 1.11 | `clearchargingprofile` | Smart charging | Done |
 | ClearDERControl | 1.12 | `cleardercontrol` | DER, battery swap and streams | Planned |
-| ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display | Planned |
+| ClearDisplayMessage | 1.13 | `cleardisplaymessage` | Firmware and display | Done |
 | ClearedChargingLimit | 1.14 | `clearedcharginglimit` | Smart charging | Done |
 | ClearTariffs | 1.15 | `cleartariffs` | Tariff and cost | Done |
 | ClearVariableMonitoring | 1.16 | `clearvariablemonitoring` | Provisioning | Done |
@@ -158,7 +158,7 @@ message.
 | CustomerInformation | 1.19 | `customerinformation` | Provisioning | Done |
 | DataTransfer | 1.20 | `datatransfer` | Core | Done |
 | DeleteCertificate | 1.21 | `deletecertificate` | Security | Done |
-| FirmwareStatusNotification | 1.22 | `firmwarestatusnotification` | Firmware and display | Planned |
+| FirmwareStatusNotification | 1.22 | `firmwarestatusnotification` | Firmware and display | Done |
 | Get15118EVCertificate | 1.23 | `get15118evcertificate` | Security | Done |
 | GetBaseReport | 1.24 | `getbasereport` | Provisioning | Done |
 | GetCertificateChainStatus | 1.25 | `getcertificatechainstatus` | Security | Done |
@@ -166,7 +166,7 @@ message.
 | GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging | Done |
 | GetCompositeSchedule | 1.28 | `getcompositeschedule` | Smart charging | Done |
 | GetDERControl | 1.29 | `getdercontrol` | DER, battery swap and streams | Planned |
-| GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display | Planned |
+| GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display | Done |
 | GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security | Done |
 | GetLocalListVersion | 1.32 | `getlocallistversion` | Core | Done |
 | GetLog | 1.33 | `getlog` | Provisioning | Done |
@@ -185,7 +185,7 @@ message.
 | NotifyCustomerInformation | 1.46 | `notifycustomerinformation` | Provisioning | Done |
 | NotifyDERAlarm | 1.47 | `notifyderalarm` | DER, battery swap and streams | Planned |
 | NotifyDERStartStop | 1.48 | `notifyderstartstop` | DER, battery swap and streams | Planned |
-| NotifyDisplayMessages | 1.49 | `notifydisplaymessages` | Firmware and display | Planned |
+| NotifyDisplayMessages | 1.49 | `notifydisplaymessages` | Firmware and display | Done |
 | NotifyEVChargingNeeds | 1.50 | `notifyevchargingneeds` | Smart charging | Done |
 | NotifyEVChargingSchedule | 1.51 | `notifyevchargingschedule` | Smart charging | Done |
 | NotifyEvent | 1.52 | `notifyevent` | Provisioning | Done |
@@ -196,8 +196,8 @@ message.
 | NotifySettlement | 1.57 | `notifysettlement` | Tariff and cost | Done |
 | NotifyWebPaymentStarted | 1.58 | `notifywebpaymentstarted` | Tariff and cost | Done |
 | OpenPeriodicEventStream | 1.59 | `openperiodiceventstream` | DER, battery swap and streams | Planned |
-| PublishFirmware | 1.60 | `publishfirmware` | Firmware and display | Planned |
-| PublishFirmwareStatusNotification | 1.61 | `publishfirmwarestatusnotification` | Firmware and display | Planned |
+| PublishFirmware | 1.60 | `publishfirmware` | Firmware and display | Done |
+| PublishFirmwareStatusNotification | 1.61 | `publishfirmwarestatusnotification` | Firmware and display | Done |
 | PullDynamicScheduleUpdate | 1.62 | `pulldynamicscheduleupdate` | Smart charging | Done |
 | ReportChargingProfiles | 1.63 | `reportchargingprofiles` | Smart charging | Done |
 | ReportDERControl | 1.64 | `reportdercontrol` | DER, battery swap and streams | Planned |
@@ -212,7 +212,7 @@ message.
 | SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Done |
 | SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Done |
 | SetDERControl | 1.75 | `setdercontrol` | DER, battery swap and streams | Planned |
-| SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display | Planned |
+| SetDisplayMessage | 1.76 | `setdisplaymessage` | Firmware and display | Done |
 | SetMonitoringBase | 1.77 | `setmonitoringbase` | Provisioning | Done |
 | SetMonitoringLevel | 1.78 | `setmonitoringlevel` | Provisioning | Done |
 | SetNetworkProfile | 1.79 | `setnetworkprofile` | Provisioning | Done |
@@ -223,9 +223,9 @@ message.
 | TransactionEvent | 1.84 | `transactionevent` | Transactions | Done |
 | TriggerMessage | 1.85 | `triggermessage` | Transactions | Done |
 | UnlockConnector | 1.86 | `unlockconnector` | Transactions | Done |
-| UnpublishFirmware | 1.87 | `unpublishfirmware` | Firmware and display | Planned |
+| UnpublishFirmware | 1.87 | `unpublishfirmware` | Firmware and display | Done |
 | UpdateDynamicSchedule | 1.88 | `updatedynamicschedule` | Smart charging | Done |
-| UpdateFirmware | 1.89 | `updatefirmware` | Firmware and display | Planned |
+| UpdateFirmware | 1.89 | `updatefirmware` | Firmware and display | Done |
 | UsePriorityCharging | 1.90 | `useprioritycharging` | Smart charging | Done |
 | VatNumberValidation | 1.91 | `vatnumbervalidation` | Tariff and cost | Done |
 
