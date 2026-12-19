@@ -51,11 +51,12 @@ func ExampleNewRequest() {
 }
 
 // ExampleNewResponse builds a response with its required fields. Build each
-// field with its constructor in ocpp21types.
+// field with its constructor in ocpp21types. A response with status Accepted
+// also needs schedule.
 func ExampleNewResponse() {
 	response, err := getcompositeschedule.NewResponse(
 		getcompositeschedule.ResponseFields{
-			Status:     types.GenericStatusEnumTypeAccepted,
+			Status:     types.GenericStatusEnumTypeRejected,
 			StatusInfo: nil,
 			Schedule:   nil,
 			CustomData: nil,
@@ -69,5 +70,5 @@ func ExampleNewResponse() {
 
 	fmt.Println("status:", response.Status())
 	// Output:
-	// status: Accepted
+	// status: Rejected
 }

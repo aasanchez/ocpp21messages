@@ -15,6 +15,9 @@ const (
 	// responseStatusRule is the description of status in section 1.28.2.
 	responseStatusRule = "Required. The Charging Station will indicate if it " +
 		"was able to process the request"
+	// responseScheduleRule is the rule of schedule in section 1.28.2.
+	responseScheduleRule = "It may only be omitted when this message " +
+		"contains status Rejected."
 )
 
 // ResponseFields holds the fields of a GetCompositeScheduleResponse message
@@ -64,6 +67,9 @@ type Response struct {
 //     3.43). The empty string wraps [types.ErrEmptyValue].
 //   - schedule: a value built by [types.NewCompositeScheduleType], not the
 //     zero value CompositeScheduleType{}, which breaks the rules of its type.
+//   - schedule: "It may only be omitted when this message contains status
+//     Rejected." When status is Accepted and schedule is nil, the error wraps
+//     [types.ErrEmptyValue].
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewResponse does not check them again.
@@ -82,6 +88,7 @@ func NewResponse(fields ResponseFields) (Response, error) {
 			fields.Schedule,
 			types.NewCompositeScheduleType,
 		),
+		checkSchedule(fields),
 	)
 	if err != nil {
 		return Response{}, err
@@ -118,4 +125,20 @@ func (r Response) Schedule() *types.CompositeScheduleType {
 // field is absent.
 func (r Response) CustomData() *types.CustomDataType {
 	return clone.Pointer(r.customData)
+}
+
+// checkSchedule returns a [*types.ValidationError] when status is Accepted
+// and schedule is absent (section 1.28.2).
+func checkSchedule(fields ResponseFields) error {
+	if fields.Status != types.GenericStatusEnumTypeAccepted ||
+		fields.Schedule != nil {
+		return nil
+	}
+
+	return check.Empty(
+		"schedule",
+		"CompositeScheduleType",
+		responseScheduleRule,
+		responseSection,
+	)
 }
