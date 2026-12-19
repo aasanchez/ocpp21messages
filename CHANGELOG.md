@@ -60,3 +60,10 @@ section and links the pull request.
   1.62, 1.63, 1.73, 1.88 and 1.90): the smart charging, charging limit, EV
   charging needs and dynamic schedule messages
   ([#8](https://github.com/aasanchez/ocpp21messages/pull/8)).
+- Messages ClearDisplayMessage, FirmwareStatusNotification,
+  GetDisplayMessages, NotifyDisplayMessages, PublishFirmware,
+  PublishFirmwareStatusNotification, SetDisplayMessage, UnpublishFirmware
+  and UpdateFirmware (Part 2, Messages, sections 1.13, 1.22, 1.30, 1.49,
+  1.60, 1.61, 1.76, 1.87 and 1.89): the firmware update, firmware
+  publication and display message messages
+  ([#9](https://github.com/aasanchez/ocpp21messages/pull/9)).
