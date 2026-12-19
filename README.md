@@ -12,7 +12,7 @@ Protocol (OCPP) 2.1** specification, Edition 2, Part 2, section 1
 Messages, with the errata sheet 2026-09. Every field uses the types of
 [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
 
-> **Status:** In development, with no release yet. 26 of the 91 messages
+> **Status:** In development, with no release yet. 35 of the 91 messages
 > are done. [Spec Coverage](#spec-coverage) lists the 91 messages, the pull
 > request that adds each group and its status.
 
@@ -143,7 +143,7 @@ message.
 | BatterySwap | 1.4 | `batteryswap` | DER, battery swap and streams | Planned |
 | BootNotification | 1.5 | `bootnotification` | Core | Done |
 | CancelReservation | 1.6 | `cancelreservation` | Transactions | Planned |
-| CertificateSigned | 1.7 | `certificatesigned` | Security | Planned |
+| CertificateSigned | 1.7 | `certificatesigned` | Security | Done |
 | ChangeAvailability | 1.8 | `changeavailability` | Transactions | Planned |
 | ChangeTransactionTariff | 1.9 | `changetransactiontariff` | Tariff and cost | Planned |
 | ClearCache | 1.10 | `clearcache` | Core | Done |
@@ -157,17 +157,17 @@ message.
 | CostUpdated | 1.18 | `costupdated` | Tariff and cost | Planned |
 | CustomerInformation | 1.19 | `customerinformation` | Provisioning | Done |
 | DataTransfer | 1.20 | `datatransfer` | Core | Done |
-| DeleteCertificate | 1.21 | `deletecertificate` | Security | Planned |
+| DeleteCertificate | 1.21 | `deletecertificate` | Security | Done |
 | FirmwareStatusNotification | 1.22 | `firmwarestatusnotification` | Firmware and display | Planned |
-| Get15118EVCertificate | 1.23 | `get15118evcertificate` | Security | Planned |
+| Get15118EVCertificate | 1.23 | `get15118evcertificate` | Security | Done |
 | GetBaseReport | 1.24 | `getbasereport` | Provisioning | Done |
-| GetCertificateChainStatus | 1.25 | `getcertificatechainstatus` | Security | Planned |
-| GetCertificateStatus | 1.26 | `getcertificatestatus` | Security | Planned |
+| GetCertificateChainStatus | 1.25 | `getcertificatechainstatus` | Security | Done |
+| GetCertificateStatus | 1.26 | `getcertificatestatus` | Security | Done |
 | GetChargingProfiles | 1.27 | `getchargingprofiles` | Smart charging | Planned |
 | GetCompositeSchedule | 1.28 | `getcompositeschedule` | Smart charging | Planned |
 | GetDERControl | 1.29 | `getdercontrol` | DER, battery swap and streams | Planned |
 | GetDisplayMessages | 1.30 | `getdisplaymessages` | Firmware and display | Planned |
-| GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security | Planned |
+| GetInstalledCertificateIds | 1.31 | `getinstalledcertificateids` | Security | Done |
 | GetLocalListVersion | 1.32 | `getlocallistversion` | Core | Done |
 | GetLog | 1.33 | `getlog` | Provisioning | Done |
 | GetMonitoringReport | 1.34 | `getmonitoringreport` | Provisioning | Done |
@@ -177,7 +177,7 @@ message.
 | GetTransactionStatus | 1.38 | `gettransactionstatus` | Transactions | Planned |
 | GetVariables | 1.39 | `getvariables` | Provisioning | Done |
 | Heartbeat | 1.40 | `heartbeat` | Core | Done |
-| InstallCertificate | 1.41 | `installcertificate` | Security | Planned |
+| InstallCertificate | 1.41 | `installcertificate` | Security | Done |
 | LogStatusNotification | 1.42 | `logstatusnotification` | Provisioning | Done |
 | MeterValues | 1.43 | `metervalues` | Transactions | Planned |
 | NotifyAllowedEnergyTransfer | 1.44 | `notifyallowedenergytransfer` | Smart charging | Planned |
@@ -207,7 +207,7 @@ message.
 | ReservationStatusUpdate | 1.68 | `reservationstatusupdate` | Transactions | Planned |
 | ReserveNow | 1.69 | `reservenow` | Transactions | Planned |
 | Reset | 1.70 | `reset` | Provisioning | Done |
-| SecurityEventNotification | 1.71 | `securityeventnotification` | Security | Planned |
+| SecurityEventNotification | 1.71 | `securityeventnotification` | Security | Done |
 | SendLocalList | 1.72 | `sendlocallist` | Core | Done |
 | SetChargingProfile | 1.73 | `setchargingprofile` | Smart charging | Planned |
 | SetDefaultTariff | 1.74 | `setdefaulttariff` | Tariff and cost | Planned |
@@ -218,7 +218,7 @@ message.
 | SetNetworkProfile | 1.79 | `setnetworkprofile` | Provisioning | Done |
 | SetVariableMonitoring | 1.80 | `setvariablemonitoring` | Provisioning | Done |
 | SetVariables | 1.81 | `setvariables` | Provisioning | Done |
-| SignCertificate | 1.82 | `signcertificate` | Security | Planned |
+| SignCertificate | 1.82 | `signcertificate` | Security | Done |
 | StatusNotification | 1.83 | `statusnotification` | Core | Done |
 | TransactionEvent | 1.84 | `transactionevent` | Transactions | Planned |
 | TriggerMessage | 1.85 | `triggermessage` | Transactions | Planned |

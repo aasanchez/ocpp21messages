@@ -33,3 +33,9 @@ section and links the pull request.
   SetVariables (Part 2, Messages): the provisioning, device model,
   monitoring, log and customer information messages
   ([#4](https://github.com/aasanchez/ocpp21messages/pull/4)).
+- Messages CertificateSigned, DeleteCertificate, Get15118EVCertificate,
+  GetCertificateChainStatus, GetCertificateStatus,
+  GetInstalledCertificateIds, InstallCertificate, SecurityEventNotification
+  and SignCertificate (Part 2, Messages, sections 1.7, 1.21, 1.23, 1.25,
+  1.26, 1.31, 1.41, 1.71 and 1.82): the certificate and security event
+  messages ([#5](https://github.com/aasanchez/ocpp21messages/pull/5)).
