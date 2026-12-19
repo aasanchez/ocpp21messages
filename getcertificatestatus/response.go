@@ -15,6 +15,9 @@ const (
 	// responseStatusRule is the description of status in section 1.26.2.
 	responseStatusRule = "Required. This indicates whether the charging " +
 		"station was able to retrieve the OCSP certificate status."
+	// responseOcspResultRule is the rule of ocspResult in section 1.26.2.
+	responseOcspResultRule = "MAY only be omitted when status is not " +
+		"Accepted."
 )
 
 // ResponseFields holds the fields of a GetCertificateStatusResponse message
@@ -66,6 +69,9 @@ type Response struct {
 // Each Field is the path of the field in the message. The rules:
 //   - status: required, and a value of [types.GetCertificateStatusEnumType]
 //     (section 3.45). The empty string wraps [types.ErrEmptyValue].
+//   - ocspResult: "MAY only be omitted when status is not Accepted." When
+//     status is Accepted and ocspResult is nil, the error wraps
+//     [types.ErrEmptyValue].
 //
 // Each field type checks its own rules in its constructor in ocpp21types;
 // NewResponse does not check them again.
@@ -79,6 +85,7 @@ func NewResponse(fields ResponseFields) (Response, error) {
 			responseSection,
 			"Enumerations 3.45",
 		),
+		checkOcspResult(fields),
 	)
 	if err != nil {
 		return Response{}, err
@@ -119,4 +126,20 @@ func (r Response) StatusInfo() *types.StatusInfoType {
 // field is absent.
 func (r Response) CustomData() *types.CustomDataType {
 	return clone.Pointer(r.customData)
+}
+
+// checkOcspResult returns a [*types.ValidationError] when status is Accepted
+// and ocspResult is absent (section 1.26.2).
+func checkOcspResult(fields ResponseFields) error {
+	if fields.Status != types.GetCertificateStatusEnumTypeAccepted ||
+		fields.OcspResult != nil {
+		return nil
+	}
+
+	return check.Empty(
+		"ocspResult",
+		"string[0..18000]",
+		responseOcspResultRule,
+		responseSection,
+	)
 }
