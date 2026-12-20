@@ -5,9 +5,9 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/gettariffs"
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/gettariffs"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzGetTariffsRequest fuzzes the rules of evseId in gettariffs.NewRequest.

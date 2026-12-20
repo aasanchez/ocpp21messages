@@ -15,7 +15,7 @@ holds nothing else:
 
 - The primitive datatypes, datatypes and enumerations of Part 2, such as
   `IdentifierString36`, `IdTokenType` and `ChargingProfileType`, and their
-  rules belong to [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
+  rules belong to [`ocpp21types`](https://github.com/evcorehq/ocpp21types).
   Do not check a rule of a datatype again here.
 - The use cases and their requirements (for example B01.FR.01) describe
   behaviour. They belong to the application, not to a message field.

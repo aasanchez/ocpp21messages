@@ -5,8 +5,8 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/closeperiodiceventstream"
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/closeperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
 )
 
 // FuzzClosePeriodicEventStreamRequest fuzzes the rules of id in

@@ -5,9 +5,9 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/getdisplaymessages"
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getdisplaymessages"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzGetDisplayMessagesRequest fuzzes the rules of id, priority and state in

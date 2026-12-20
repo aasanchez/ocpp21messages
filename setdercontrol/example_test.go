@@ -3,8 +3,8 @@ package setdercontrol_test
 import (
 	"fmt"
 
-	"github.com/aasanchez/ocpp21messages/setdercontrol"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/setdercontrol"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // ExampleNewRequest builds a request with its required fields. Build each field

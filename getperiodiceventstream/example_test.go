@@ -3,7 +3,7 @@ package getperiodiceventstream_test
 import (
 	"fmt"
 
-	"github.com/aasanchez/ocpp21messages/getperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/getperiodiceventstream"
 )
 
 // ExampleNewRequest builds a request with its required fields. Build each field

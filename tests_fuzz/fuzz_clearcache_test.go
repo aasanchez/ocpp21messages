@@ -5,9 +5,9 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/clearcache"
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/clearcache"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzClearCacheResponse fuzzes the rules of status in clearcache.NewResponse.

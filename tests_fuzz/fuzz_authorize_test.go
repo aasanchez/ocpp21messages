@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/authorize"
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/authorize"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzAuthorizeRequest fuzzes the rules of iso15118CertificateHashData in

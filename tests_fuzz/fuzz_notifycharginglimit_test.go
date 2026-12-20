@@ -5,8 +5,8 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	"github.com/aasanchez/ocpp21messages/notifycharginglimit"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/notifycharginglimit"
 )
 
 // FuzzNotifyChargingLimitRequest fuzzes the rules of evseId in

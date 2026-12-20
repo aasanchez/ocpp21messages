@@ -3,7 +3,7 @@ package gettransactionstatus_test
 import (
 	"fmt"
 
-	"github.com/aasanchez/ocpp21messages/gettransactionstatus"
+	"github.com/evcorehq/ocpp21messages/gettransactionstatus"
 )
 
 // ExampleNewRequest builds a request with its required fields. Build each field

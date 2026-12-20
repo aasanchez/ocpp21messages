@@ -5,9 +5,9 @@ import (
 	"math"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/check"
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/check"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 const (

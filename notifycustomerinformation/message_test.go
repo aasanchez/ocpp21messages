@@ -3,9 +3,9 @@ package notifycustomerinformation_test
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	"github.com/evcorehq/ocpp21messages/notifycustomerinformation"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 const (

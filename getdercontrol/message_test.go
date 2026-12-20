@@ -3,9 +3,9 @@ package getdercontrol_test
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/getdercontrol"
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getdercontrol"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 const (

@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	"github.com/aasanchez/ocpp21messages/notifyperiodiceventstream"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/notifyperiodiceventstream"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzNotifyPeriodicEventStreamRequest fuzzes the rules of id, pending and data

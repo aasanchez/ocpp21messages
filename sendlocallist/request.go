@@ -4,9 +4,9 @@ import (
 	"errors"
 	"slices"
 
-	"github.com/aasanchez/ocpp21messages/internal/check"
-	"github.com/aasanchez/ocpp21messages/internal/clone"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/check"
+	"github.com/evcorehq/ocpp21messages/internal/clone"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 const (

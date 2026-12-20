@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/clone"
+	"github.com/evcorehq/ocpp21messages/internal/clone"
 )
 
 // value is the value that the tests copy.

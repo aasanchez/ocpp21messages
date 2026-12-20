@@ -3,9 +3,9 @@ package clearedcharginglimit_test
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/clearedcharginglimit"
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/clearedcharginglimit"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 const (
