@@ -36,6 +36,7 @@ section and links the pull request.
   `test-functional`, `test-integration`, `test-coverage-html`,
   `lint-levels`. `make test-all` is gone; `make check test` replaces it.
   No API change.
+  ([#18](https://github.com/evcorehq/ocpp21messages/pull/18))
 
 ## [1.1.0] - 2026-12-20
 
