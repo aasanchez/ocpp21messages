@@ -4,9 +4,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getmonitoringreport"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 const (

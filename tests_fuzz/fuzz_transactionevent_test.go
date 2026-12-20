@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	"github.com/aasanchez/ocpp21messages/transactionevent"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/transactionevent"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzTransactionEventRequest fuzzes the rules of eventType, triggerReason,

@@ -5,9 +5,9 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/firmwarestatusnotification"
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/firmwarestatusnotification"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzFirmwareStatusNotificationRequest fuzzes the rules of status in

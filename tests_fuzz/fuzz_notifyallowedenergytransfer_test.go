@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	"github.com/aasanchez/ocpp21messages/notifyallowedenergytransfer"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/notifyallowedenergytransfer"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzNotifyAllowedEnergyTransferRequest fuzzes the rules of

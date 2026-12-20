@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	"github.com/aasanchez/ocpp21messages/reportdercontrol"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/reportdercontrol"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzReportDERControlRequest fuzzes the rules of fixedPFAbsorb, fixedPFInject,

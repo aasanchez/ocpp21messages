@@ -3,9 +3,9 @@ package afrrsignal_test
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/afrrsignal"
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/afrrsignal"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 const (

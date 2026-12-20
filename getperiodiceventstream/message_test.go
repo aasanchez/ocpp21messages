@@ -3,9 +3,9 @@ package getperiodiceventstream_test
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/getperiodiceventstream"
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // requestAllFields returns RequestFields with every field set: optional fields

@@ -5,9 +5,9 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	"github.com/aasanchez/ocpp21messages/notifyevchargingneeds"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/notifyevchargingneeds"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzNotifyEVChargingNeedsRequest fuzzes the rules of evseId and

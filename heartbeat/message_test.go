@@ -3,9 +3,9 @@ package heartbeat_test
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/heartbeat"
-	"github.com/aasanchez/ocpp21messages/internal/testutil"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/heartbeat"
+	"github.com/evcorehq/ocpp21messages/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // requestAllFields returns RequestFields with every field set: optional fields

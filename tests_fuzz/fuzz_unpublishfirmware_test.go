@@ -5,9 +5,9 @@ package testsfuzz
 import (
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/internal/testutil/sample"
-	"github.com/aasanchez/ocpp21messages/unpublishfirmware"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/testutil/sample"
+	"github.com/evcorehq/ocpp21messages/unpublishfirmware"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // FuzzUnpublishFirmwareResponse fuzzes the rules of status in

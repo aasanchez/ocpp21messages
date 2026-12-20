@@ -12,7 +12,7 @@
 //
 // The module holds only the messages of Part 2, section 1. The primitive
 // datatypes, datatypes and enumerations, and their rules, belong to
-// github.com/aasanchez/ocpp21types. The use cases of Part 2 describe
+// github.com/evcorehq/ocpp21types. The use cases of Part 2 describe
 // behaviour and are not checked here. JSON encoding (Part 4, OCPP-J)
 // belongs to a transport library.
 //

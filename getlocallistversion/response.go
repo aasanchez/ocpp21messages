@@ -1,8 +1,8 @@
 package getlocallistversion
 
 import (
-	"github.com/aasanchez/ocpp21messages/internal/clone"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/internal/clone"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // ResponseFields holds the fields of a GetLocalListVersionResponse message
