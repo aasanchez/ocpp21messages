@@ -17,6 +17,13 @@ section and links the pull request.
 
 ## [Unreleased]
 
+### Build System
+
+- The Release workflow checks the tag signature against the GPG keys of
+  `aasanchez`, not of the repository owner. The `evcorehq` organization has
+  no GPG keys, so the v1.1.0 release run failed
+  ([#19](https://github.com/evcorehq/ocpp21messages/pull/19)).
+
 ## [1.1.0] - 2026-12-20
 
 This release moves the module to the `evcorehq` GitHub organization. It needs
