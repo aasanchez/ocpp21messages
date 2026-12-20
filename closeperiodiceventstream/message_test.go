@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package closeperiodiceventstream_test
 
 import (

@@ -100,19 +100,15 @@ If your change touches pointers or slices:
 - Ensure constructors do not store caller-owned references.
 - Verify defensive copies in accessors for pointer and slice fields.
 - Keep `internal/testutil/sample` in step with the fields of the message:
-  `./tests_race` changes every pointer and slice of each sample and checks
-  that the message does not change.
+  the `race_test.go` of each package changes every pointer and slice of its
+  sample and checks that the message does not change.
 
-## Opt-in suites
+## Tests
 
-This repo has opt-in suites. CI runs the race detector on every pull request
-and compiles the fuzz and benchmark suites; the Weekly workflow runs all of
-them. Run them locally with:
-
-- Fuzz: `make test-fuzz` (`./tests_fuzz`, build tag `fuzz`)
-- Race: `make test-race` (`./tests_race`, build tag `race`, and every
-  other test with the race detector)
-- Bench: `make test-bench` (`./tests_benchmark`, build tag `bench`)
+Follow [docs/testing.md](docs/testing.md). A change adds the tests that
+its section 3 asks for, in the same pull request, in a file of the right
+level. Run `make check` before you push; `make test-fuzz` and
+`make test-bench` when you touch a parser or a named hot path.
 
 ## API changes
 
@@ -161,7 +157,7 @@ tag is signed and annotated.
 2. Run `make release-check` on `main` and check the suggested version.
 3. Run `scripts/release.sh vX.Y.Z` on an up-to-date `main`. The script checks
    the tree, finds the `CHANGELOG.md` section of the version, runs
-   `make test-all`, creates the signed tag, pushes it and publishes the
+   `make check test`, creates the signed tag, pushes it and publishes the
    GitHub release with that section as notes.
 
 The Release workflow checks that a pushed `v*` tag is annotated and that

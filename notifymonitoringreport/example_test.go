@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package notifymonitoringreport_test
 
 import (

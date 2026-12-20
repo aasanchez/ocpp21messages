@@ -23,6 +23,19 @@ section and links the pull request.
   `aasanchez`, not of the repository owner. The `evcorehq` organization has
   no GPG keys, so the v1.1.0 release run failed
   ([#19](https://github.com/evcorehq/ocpp21messages/pull/19)).
+- Adopt the testing policy in [docs/testing.md](docs/testing.md). The fuzz,
+  race and benchmark suites move from `tests_fuzz/`, `tests_race/` and
+  `tests_benchmark/` into the package they test (`fuzz_test.go`,
+  `race_test.go`, `bench_test.go`), without build tags, so plain
+  `go test ./...` runs every fuzz seed and race test. The race test and the
+  benchmark that spanned every package are split into one per message
+  (`TestRace_<Message>`, `BenchmarkNew`). The schema conformance tests are
+  now functional tests (`schema_conformance_functional_test.go`). CI runs
+  every level under `-race`, holds each package to 90% coverage and checks
+  the level of each test file. New `make` targets: `check`, `test-unit`,
+  `test-functional`, `test-integration`, `test-coverage-html`,
+  `lint-levels`. `make test-all` is gone; `make check test` replaces it.
+  No API change.
 
 ## [1.1.0] - 2026-12-20
 

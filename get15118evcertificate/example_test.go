@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package get15118evcertificate_test
 
 import (

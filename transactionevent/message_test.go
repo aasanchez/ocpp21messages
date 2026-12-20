@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package transactionevent_test
 
 import (
