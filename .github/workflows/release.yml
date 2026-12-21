@@ -26,13 +26,15 @@ jobs:
             exit 1
           fi
 
-      # The maintainer's public keys are the GPG keys of the repository
-      # owner on GitHub, the same keys GitHub uses to mark a tag Verified.
+      # The maintainer's public keys are the GPG keys of the maintainer's
+      # GitHub account, the same keys GitHub uses to mark a tag Verified.
+      # The repository belongs to the evcorehq organization, which has no
+      # GPG keys, so the account is named here.
       # git tag -v fails on an unsigned tag, a bad signature or a signature
       # from any other key.
       - name: Verify the tag signature
         env:
-          OWNER: ${{ github.repository_owner }}
+          OWNER: aasanchez
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
