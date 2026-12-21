@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package unpublishfirmware_test
 
 import (

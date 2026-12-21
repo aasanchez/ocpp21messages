@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package setmonitoringlevel_test
 
 import (

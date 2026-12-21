@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package useprioritycharging_test
 
 import (

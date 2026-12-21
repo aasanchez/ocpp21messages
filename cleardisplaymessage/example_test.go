@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package cleardisplaymessage_test
 
 import (

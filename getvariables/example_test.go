@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package getvariables_test
 
 import (

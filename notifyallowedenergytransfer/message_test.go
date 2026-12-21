@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package notifyallowedenergytransfer_test
 
 import (

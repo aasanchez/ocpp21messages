@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package clearvariablemonitoring_test
 
 import (
